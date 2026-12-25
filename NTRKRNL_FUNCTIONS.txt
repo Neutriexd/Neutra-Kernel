@@ -1,0 +1,1821 @@
+# NTRKRNL dynamic function exports
+# Includes all defined global/weak STT_FUNC symbols in the built module.
+# Argument names and descriptions use source declarations/comments where available;
+# otherwise arguments or descriptions are inferred and should not be treated as API contracts.
+
+# ABI v2 calls through NtrkrnlAbiV2:
+vga_clear(); clears the screen in VGA text mode.
+vga_write(text); writes text to the VGA display in white.
+start_os(multiboot_info, config); starts Neutra using the supplied Multiboot information and config.
+
+# All defined global/weak ELF function symbols:
+__errno_location(); returns the current thread's errno storage location.
+__stack_chk_fail(); halts execution after detecting stack corruption.
+__sysv_signal(sig, handler); registers a handler for a signal.
+ac97_codec_device_id(); returns the AC'97 codec device identifier.
+ac97_codec_vendor_id(); returns the AC'97 codec vendor identifier.
+ac97_init(); initializes the AC'97 audio controller.
+ac97_play_pcm16_stereo(samples, frames, sample_rate, channels); plays 16-bit stereo PCM audio through the AC'97 codec.
+ac97_ready(); reports whether the AC'97 audio device is ready.
+ac97_set_output_volume(left, right); sets the left and right AC'97 output volume.
+accept(fd, addr, len); accepts an incoming socket connection.
+acpi_find_table(signature, output); finds an ACPI table by its signature.
+acpi_init(multiboot_info_address); initializes ACPI table discovery.
+acpi_madt_snapshot(output); copies the current ACPI MADT snapshot to the output buffer.
+acpi_ready(); reports whether acpi is ready.
+acpi_reboot(); reboots the computer through the ACPI reset interface.
+acpi_table_count(); returns the number of ACPI tables found.
+acpi_table_snapshot(index, output); copies an ACPI table snapshot to the output buffer.
+ATA_Identify(sectorCount); identifies the ATA device and reports its sector count.
+ATA_IdentifyDevice(device_index, info); identifies the selected ATA device and fills its device information.
+ATA_ReadAtapiBlock(device_index, lba, block_size, buffer); reads ata atapi block.
+ATA_ReadSector(lba, buffer); reads ata sector.
+ATA_ReadSectorDevice(device_index, lba, buffer); reads ata sector device.
+ATA_WriteSector(lba, buffer); writes ata sector.
+ATA_WriteSectorDevice(device_index, lba, buffer); writes ata sector device.
+bind(a, b, c); binds a socket to a local address.
+bmp_image_loader(name, out, width, height); loads a BMP image and returns its dimensions and pixels.
+bmp_load_indices(path, out, out_width, out_height); loads bmp indices.
+bmp_load_rgb(path, out, out_width, out_height); loads bmp rgb.
+bootflags_parse_multiboot2(info_address, flags); parses bootflags multiboot2.
+calloc(count, size); allocates zero-initialized memory for an array.
+cde_compile(source, length, out, capacity, error, error_size); compiles cde.
+cde_is_autostart(header, length); checks whether cde autostart.
+cde_run(image, length, host, error, error_size); runs cde.
+cde_set_image_loader(loader); sets cde image loader.
+cde_user_compile(source, length, out, capacity, error, error_size); compiles cde user.
+cde_user_entry(); performs the cde user entry operation.
+cde_user_is_autostart(header, length); checks whether cde user autostart.
+cde_user_run(image, length, host, error, error_size); runs cde user.
+cde_user_set_image_loader(loader); sets cde user image loader.
+clock_gettime(id, ts); gets the requested clock's current time.
+close(a); closes the requested operation.
+closedir(d); closes an open directory stream.
+collector_key_pin_configured(); reports whether collector key pin is configured.
+collector_upload_once(); uploads collector once.
+collector_upload_task(); uploads collector task.
+connect(a, b, c); connects a socket to a remote address.
+cookie_header(host, path, out, max); builds a Cookie request header for the host and path.
+cookie_store(host, headers, hlen); stores cookies parsed from response headers.
+cursor_init(); initializes cursor.
+cursor_set_large(large); sets cursor large.
+DISK_Initialize(disk, image, imageSize); initializes disk.
+DISK_InitializeAta(disk); initializes disk ata.
+DISK_InitializeAtaDevice(disk, deviceIndex); initializes disk ata device.
+DISK_InitializeAtapiDevice(disk, deviceIndex); initializes disk atapi device.
+DISK_InitializeFirstAtapi(disk); initializes disk first atapi.
+DISK_InitializeUsbDevice(disk, deviceIndex); initializes disk usb device.
+DISK_ReadSectors(disk, lba, sectors, dataOut); reads disk sectors.
+DISK_WriteSectors(disk, lba, sectors, dataIn); writes disk sectors.
+dns_cmd(name); runs the DNS diagnostic command for the supplied name.
+dns_resolve(name, ip_out); resolves dns.
+draw_line(x0, y0, x1, y1, color); draws line.
+draw_rect(x, y, width, height, color); draws rect.
+elf_run_file(path); runs elf file.
+elf_run_file_spawn_notify(path, args, pid_out, on_finish); runs elf file spawn notify.
+elf_run_image(image, size, name); runs elf image.
+elf_run_image_args(image, size, name, args); runs elf image args.
+elf_run_image_spawn(image, size, name, args, pid_out); runs elf image spawn.
+elf_run_image_spawn_notify(image, size, name, args, pid_out, on_finish); runs elf image spawn notify.
+elf_syscall_bind_context(context); binds elf syscall context.
+elf_syscall_context_init(context); initializes elf syscall context.
+elf_syscall_context_reset(context); resets elf syscall context.
+elf_syscall_dispatch(nr, a1, a2, a3); dispatches elf syscall.
+elf_syscall_reset(); resets elf syscall.
+elf_task_is_active(); checks whether elf task active.
+entropy_has_rdrand(); reports whether the CPU supports RDRAND.
+exit(status); exits the requested operation.
+explicit_bzero(p, n); securely clears a memory region.
+FAT_CheckFilesystem(disk, filesChecked, directoriesChecked); checks fat filesystem.
+FAT_Close(file); closes fat.
+FAT_Create(disk, path); creates fat.
+FAT_GetType(); gets fat type.
+FAT_Initialize(disk); initializes fat.
+FAT_LastError(); returns the most recent FAT filesystem error.
+FAT_Mkdir(disk, path); creates a directory on the selected FAT disk.
+FAT_Open(disk, path); opens a file on the selected FAT disk.
+FAT_Read(disk, file, byteCount, dataOut); reads data from an open FAT file.
+FAT_ReadDirectoryEntry(disk, file, dirEntry); reads fat directory entry.
+FAT_ReadEntry(disk, file, dirEntry); reads fat entry.
+FAT_ReadNamedEntry(disk, file, entry, name, capacity); reads fat named entry.
+FAT_Remove(disk, path, recursive); removes fat.
+FAT_Save(disk, file, data, byteCount); saves fat.
+FAT_SaveCrashLog(disk, data, byteCount); saves fat crash log.
+FAT_SetAccessActor(actor); sets fat access actor.
+fb_clear(color); clears fb.
+fclose(f); closes an open file stream.
+fcntl(a, b); performs the fcntl operation.
+ferror(f); reports whether a file stream has an error.
+fgets(s, n, f); reads a line from a file stream.
+firmware_boot_mode_name(boot_mode); returns a readable name for the firmware boot mode.
+firmware_get_info(output); gets firmware info.
+firmware_init(multiboot_info_address); initializes firmware.
+font_blend_color(foreground, background, coverage); blends font color.
+font_draw_glyph_at(x, y, c, color); draws font glyph at.
+font_draw_glyph_bold_at(x, y, c, color); draws font glyph bold at.
+font_glyph(c); returns the glyph data for a character.
+font_glyph_advance(); returns the horizontal advance of a font glyph.
+font_glyph_coverage(c, x, y); performs the font glyph coverage operation.
+font_glyph_height(); returns the height of a font glyph.
+font_glyph_line_height(); returns the line height of the current font.
+font_glyph_width(); returns the width of a font glyph.
+font_init(); initializes font.
+font_large_text_enabled(); reports whether large-text mode is enabled.
+font_palette_color(color); returns the selected font palette color.
+font_set_large_text(enabled); sets font large text.
+fopen(p, m); opens a file stream.
+framebuffer_self_test(); tests framebuffer self.
+fread(p, s, n, f); reads items from a file stream.
+free(ptr); frees the requested operation.
+freeaddrinfo(a); releases the address list returned by getaddrinfo.
+fseek(f, o, w); moves a file stream to the requested position.
+ftell(f); returns the current position in a file stream.
+fwrite(p, s, n, f); writes items to a file stream.
+getaddrinfo(a, b, c, d); resolves a host and service name to socket addresses.
+getsockname(a, b, c); returns the local address of a socket.
+getsockopt(a, b, c, d, e); reads an option from a socket.
+gettimeofday(tv, tz); gets the current time of day.
+gfx_draw_buffer(x, y, width, height, pixels, stride); draws gfx buffer.
+gfx_draw_span(x, y, count, pixels); draws gfx span.
+gfx_fb_getpixel(x, y); returns the framebuffer pixel color at the given coordinates.
+gfx_fb_putpixel(x, y, color); sets the framebuffer pixel color at the given coordinates.
+gfx_getpixel(x, y); returns the graphics pixel color at the given coordinates.
+gfx_is_high_contrast(); checks whether gfx high contrast.
+gfx_is_presenting(); checks whether gfx presenting.
+gfx_present(); presents gfx.
+gfx_reset_clip(); resets gfx clip.
+gfx_restore_rect(x, y, w, h); restores gfx rect.
+gfx_set_before_present_hook(hook); sets gfx before present hook.
+gfx_set_clip(x, y, w, h); sets gfx clip.
+gfx_set_high_contrast(enabled); sets gfx high contrast.
+gfx_set_present_hook(hook); sets gfx present hook.
+gmtime_r(t, out); converts a timestamp to a UTC calendar time.
+gunzip(in, inlen, out, outmax); decompresses gzip data into the output buffer.
+hex_to_str(num, buf, buf_size); converts an integer to a hexadecimal string.
+http_cmd(text); performs the http cmd operation.
+http_fetch(host, path, body, body_max, res); fetches an HTTP resource and copies its response body.
+http_request(https, host, path, method, req_body, req_len, body, body_max, res); sends an HTTP or HTTPS request and reads its response.
+http_request_timed(https, host, path, method, req_body, req_len, body, body_max, res, timeout_ms); sends an HTTP or HTTPS request with a timeout.
+http_set_progress(fn); sets http progress.
+https_fetch(host, path, body, body_max, res); fetches an HTTPS resource and copies its response body.
+https_post_json(host, path, request_body, request_length, body, body_max, res); sends a JSON POST request over HTTPS.
+idt_init(); initializes idt.
+idt_input_poll(); polls idt input.
+idt_task(); performs the idt task operation.
+idt_timer_ack(); performs the idt timer ack operation.
+idt_timer_prepare(); performs the idt timer prepare operation.
+idt_timer_start(); starts idt timer.
+idt_timer_stop(); stops idt timer.
+idt_usb_mouse_report(delta_x, delta_y, buttons); performs the idt usb mouse report operation.
+image_decode_indices(data, length, indices, capacity, width, height); decodes image indices.
+image_palette_color(index); performs the image palette color operation.
+inb(port); performs the inb operation.
+inet_pton(af, s, out); performs the inet pton operation.
+inflate_raw(in, inlen, out, outmax); inflates raw.
+init_desk(); initializes desk.
+input_service_task(); performs the input service task operation.
+int_to_str(num, buf, buf_size); performs the int to str operation.
+is_gzip(in, inlen); checks whether gzip.
+ISO9660_Initialize(filesystem, disk); initializes iso9660.
+ISO9660_List(filesystem, path, callback, context); performs the iso9660 list operation.
+ISO9660_Open(filesystem, path, file); opens iso9660.
+ISO9660_ReadAt(file, offset, output, length, bytes_read); reads iso9660 at.
+kernel_bootflags_snapshot(output); captures kernel bootflags.
+kernel_entry(mbt_addr); performs the kernel entry operation.
+kernel_exception_record(vector, error, instruction_pointer); performs the kernel exception record operation.
+kernel_heap_alloc(size); allocates kernel heap.
+kernel_heap_allocated_bytes(); performs the kernel heap allocated bytes operation.
+kernel_heap_allocation_size(allocation); returns the size of kernel heap allocation.
+kernel_heap_free(allocation); frees kernel heap.
+kernel_heap_free_bytes(); frees kernel heap bytes.
+kernel_heap_init(); initializes kernel heap.
+kernel_heap_ready(); reports whether kernel heap is ready.
+kernel_heap_self_test(); tests kernel heap self.
+kernel_heap_usable_size(allocation); returns the size of kernel heap usable.
+kernel_last_exception(vector, error, instruction_pointer); performs the kernel last exception operation.
+kernel_memory_file_count(); returns the count of kernel memory file.
+kernel_memory_get_file(path, data, size); gets kernel memory file.
+kernel_memory_get_file_info(index, name, data, size); gets kernel memory file info.
+kernel_memory_init(multiboot_info_address); initializes kernel memory.
+kernel_memory_self_test(); tests kernel memory self.
+kernel_memory_verify_module_manifest(); verifies kernel memory module manifest.
+kernel_recovery_exception_start(); starts kernel recovery exception.
+kernel_service_snapshot(output); captures kernel service.
+keyboard_getchar_poll(); polls keyboard getchar.
+keyboard_handler_install(); performs the keyboard handler install operation.
+keyboard_try_getchar_poll(); polls keyboard try getchar.
+listen(a, b); marks a socket as ready to accept incoming connections.
+malloc(size); allocates a block of memory.
+malloc_usable_size(ptr); returns the size of malloc usable.
+mbedtls_aes_cmac_prf_128(key, key_length, input, in_len, output); handles the aes cmac prf operation in Mbed TLS.
+mbedtls_aes_crypt_cbc(ctx, mode, length, iv, input, output); encrypts or decrypts data using AES-CBC.
+mbedtls_aes_crypt_cfb128(ctx, mode, length, iv_off, iv, input, output); encrypts or decrypts data using AES-CFB128.
+mbedtls_aes_crypt_cfb8(ctx, mode, length, iv, input, output); encrypts or decrypts data using AES-CFB8.
+mbedtls_aes_crypt_ctr(ctx, length, nc_off, nonce_counter, stream_block, input, output); encrypts or decrypts data using AES-CTR.
+mbedtls_aes_crypt_ecb(ctx, mode, input, output); encrypts or decrypts data using AES-ECB.
+mbedtls_aes_crypt_ofb(ctx, length, iv_off, iv, input, output); encrypts or decrypts data using AES-OFB.
+mbedtls_aes_crypt_xts(ctx, mode, length, data_unit, input, output); encrypts or decrypts data using AES-XTS.
+mbedtls_aes_free(ctx); frees mbedtls aes.
+mbedtls_aes_init(ctx); initializes mbedtls aes.
+mbedtls_aes_setkey_dec(ctx, key, keybits); sets the decryption key for aes.
+mbedtls_aes_setkey_enc(ctx, key, keybits); sets the encryption key for aes.
+mbedtls_aes_xts_free(ctx); frees mbedtls aes xts.
+mbedtls_aes_xts_init(ctx); initializes mbedtls aes xts.
+mbedtls_aes_xts_setkey_dec(ctx, key, keybits); sets the decryption key for aes xts.
+mbedtls_aes_xts_setkey_enc(ctx, key, keybits); sets the encryption key for aes xts.
+mbedtls_aria_crypt_cbc(ctx, mode, length, iv, input, output); encrypts or decrypts data using ARIA-CBC.
+mbedtls_aria_crypt_cfb128(ctx, mode, length, iv_off, iv, input, output); encrypts or decrypts data using ARIA-CFB128.
+mbedtls_aria_crypt_ctr(ctx, length, nc_off, nonce_counter, stream_block, input, output); encrypts or decrypts data using ARIA-CTR.
+mbedtls_aria_crypt_ecb(ctx, input, output); encrypts or decrypts data using ARIA-ECB.
+mbedtls_aria_free(ctx); frees mbedtls aria.
+mbedtls_aria_init(ctx); initializes mbedtls aria.
+mbedtls_aria_setkey_dec(ctx, key, keybits); sets the decryption key for aria.
+mbedtls_aria_setkey_enc(ctx, key, keybits); sets the encryption key for aria.
+mbedtls_asn1_find_named_data(list, oid, len); finds mbedtls asn1 named data.
+mbedtls_asn1_free_named_data(cur); frees mbedtls asn1 named data.
+mbedtls_asn1_free_named_data_list(head); frees mbedtls asn1 named data list.
+mbedtls_asn1_free_named_data_list_shallow(name); frees mbedtls asn1 named data list shallow.
+mbedtls_asn1_get_alg(p, end, alg, params); gets mbedtls asn1 alg.
+mbedtls_asn1_get_alg_null(p, end, alg); gets mbedtls asn1 alg null.
+mbedtls_asn1_get_bitstring(p, end, bs); gets mbedtls asn1 bitstring.
+mbedtls_asn1_get_bitstring_null(p, end, len); gets mbedtls asn1 bitstring null.
+mbedtls_asn1_get_bool(p, end, val); gets mbedtls asn1 bool.
+mbedtls_asn1_get_enum(p, end, val); gets mbedtls asn1 enum.
+mbedtls_asn1_get_int(p, end, val); gets mbedtls asn1 int.
+mbedtls_asn1_get_len(p, end, len); gets mbedtls asn1 len.
+mbedtls_asn1_get_mpi(p, end, X); gets mbedtls asn1 mpi.
+mbedtls_asn1_get_sequence_of(p, end, cur, tag); gets mbedtls asn1 sequence of.
+mbedtls_asn1_get_tag(p, end, len, tag); gets mbedtls asn1 tag.
+mbedtls_asn1_sequence_free(seq); frees mbedtls asn1 sequence.
+mbedtls_asn1_store_named_data(head, oid, oid_len, val, val_len); stores mbedtls asn1 named data.
+mbedtls_asn1_traverse_sequence_of(p, end, tag_must_mask, tag_must_val, tag_may_mask, tag_may_val, cb, ctx); handles the asn1 traverse sequence of operation in Mbed TLS.
+mbedtls_asn1_write_algorithm_identifier(p, start, oid, oid_len, par_len); writes mbedtls asn1 algorithm identifier.
+mbedtls_asn1_write_algorithm_identifier_ext(p, start, oid, oid_len, par_len, has_par); writes mbedtls asn1 algorithm identifier ext.
+mbedtls_asn1_write_bitstring(p, start, buf, bits); writes mbedtls asn1 bitstring.
+mbedtls_asn1_write_bool(p, start, boolean); writes mbedtls asn1 bool.
+mbedtls_asn1_write_enum(p, start, val); writes mbedtls asn1 enum.
+mbedtls_asn1_write_ia5_string(p, start, text, text_len); writes mbedtls asn1 ia5 string.
+mbedtls_asn1_write_int(p, start, val); writes mbedtls asn1 int.
+mbedtls_asn1_write_len(p, start, len); writes mbedtls asn1 len.
+mbedtls_asn1_write_mpi(p, start, X); writes mbedtls asn1 mpi.
+mbedtls_asn1_write_named_bitstring(p, start, buf, bits); writes mbedtls asn1 named bitstring.
+mbedtls_asn1_write_null(p, start); writes mbedtls asn1 null.
+mbedtls_asn1_write_octet_string(p, start, buf, size); writes mbedtls asn1 octet string.
+mbedtls_asn1_write_oid(p, start, oid, oid_len); writes mbedtls asn1 oid.
+mbedtls_asn1_write_printable_string(p, start, text, text_len); writes mbedtls asn1 printable string.
+mbedtls_asn1_write_raw_buffer(p, start, buf, size); writes mbedtls asn1 raw buffer.
+mbedtls_asn1_write_tag(p, start, tag); writes mbedtls asn1 tag.
+mbedtls_asn1_write_tagged_string(p, start, tag, text, text_len); writes mbedtls asn1 tagged string.
+mbedtls_asn1_write_utf8_string(p, start, text, text_len); writes mbedtls asn1 utf8 string.
+mbedtls_base64_decode(dst, dlen, olen, src, slen); decodes mbedtls base64.
+mbedtls_base64_encode(dst, dlen, olen, src, slen); encodes mbedtls base64.
+mbedtls_calloc(nmemb, size); handles the calloc operation in Mbed TLS.
+mbedtls_camellia_crypt_cbc(ctx, mode, length, iv, input, output); encrypts or decrypts data using CAMELLIA-CBC.
+mbedtls_camellia_crypt_cfb128(ctx, mode, length, iv_off, iv, input, output); encrypts or decrypts data using CAMELLIA-CFB128.
+mbedtls_camellia_crypt_ctr(ctx, length, nc_off, nonce_counter, stream_block, input, output); encrypts or decrypts data using CAMELLIA-CTR.
+mbedtls_camellia_crypt_ecb(ctx, mode, input, output); encrypts or decrypts data using CAMELLIA-ECB.
+mbedtls_camellia_free(ctx); frees mbedtls camellia.
+mbedtls_camellia_init(ctx); initializes mbedtls camellia.
+mbedtls_camellia_setkey_dec(ctx, key, keybits); sets the decryption key for camellia.
+mbedtls_camellia_setkey_enc(ctx, key, keybits); sets the encryption key for camellia.
+mbedtls_ccm_auth_decrypt(ctx, length, iv, iv_len, add, add_len, input, output, tag, tag_len); decrypts mbedtls ccm auth.
+mbedtls_ccm_encrypt_and_tag(ctx, length, iv, iv_len, add, add_len, input, output, tag, tag_len); encrypts mbedtls ccm and tag.
+mbedtls_ccm_finish(ctx, tag, tag_len); finishes mbedtls ccm.
+mbedtls_ccm_free(ctx); frees mbedtls ccm.
+mbedtls_ccm_init(ctx); initializes mbedtls ccm.
+mbedtls_ccm_set_lengths(ctx, total_ad_len, plaintext_len, tag_len); sets mbedtls ccm lengths.
+mbedtls_ccm_setkey(ctx, cipher, key, keybits); sets the key for ccm.
+mbedtls_ccm_star_auth_decrypt(ctx, length, iv, iv_len, add, add_len, input, output, tag, tag_len); decrypts mbedtls ccm star auth.
+mbedtls_ccm_star_encrypt_and_tag(ctx, length, iv, iv_len, add, add_len, input, output, tag, tag_len); encrypts mbedtls ccm star and tag.
+mbedtls_ccm_starts(ctx, mode, iv, iv_len); starts mbedtls ccm.
+mbedtls_ccm_update(ctx, input, input_len, output, output_size, output_len); updates mbedtls ccm.
+mbedtls_ccm_update_ad(ctx, add, add_len); updates mbedtls ccm ad.
+mbedtls_chacha20_crypt(key, nonce, counter, data_len, input, output); encrypts or decrypts data using -CHACHA20.
+mbedtls_chacha20_free(ctx); frees mbedtls chacha20.
+mbedtls_chacha20_init(ctx); initializes mbedtls chacha20.
+mbedtls_chacha20_setkey(ctx, key); sets the key for chacha20.
+mbedtls_chacha20_starts(ctx, nonce, counter); starts mbedtls chacha20.
+mbedtls_chacha20_update(ctx, size, input, output); updates mbedtls chacha20.
+mbedtls_chachapoly_auth_decrypt(ctx, length, nonce, aad, aad_len, tag, input, output); decrypts mbedtls chachapoly auth.
+mbedtls_chachapoly_encrypt_and_tag(ctx, length, nonce, aad, aad_len, input, output, tag); encrypts mbedtls chachapoly and tag.
+mbedtls_chachapoly_finish(ctx, mac); finishes mbedtls chachapoly.
+mbedtls_chachapoly_free(ctx); frees mbedtls chachapoly.
+mbedtls_chachapoly_init(ctx); initializes mbedtls chachapoly.
+mbedtls_chachapoly_setkey(ctx, key); sets the key for chachapoly.
+mbedtls_chachapoly_starts(ctx, nonce, mode); starts mbedtls chachapoly.
+mbedtls_chachapoly_update(ctx, len, input, output); updates mbedtls chachapoly.
+mbedtls_chachapoly_update_aad(ctx, aad, aad_len); updates mbedtls chachapoly aad.
+mbedtls_cipher_auth_decrypt_ext(ctx, iv, iv_len, ad, ad_len, input, ilen, output, output_len, olen, tag_len); decrypts mbedtls cipher auth ext.
+mbedtls_cipher_auth_encrypt_ext(ctx, iv, iv_len, ad, ad_len, input, ilen, output, output_len, olen, tag_len); encrypts mbedtls cipher auth ext.
+mbedtls_cipher_check_tag(ctx, tag, tag_len); checks mbedtls cipher tag.
+mbedtls_cipher_cmac(cipher_info, key, keylen, input, ilen, output); handles the cipher cmac operation in Mbed TLS.
+mbedtls_cipher_cmac_finish(ctx, output); finishes mbedtls cipher cmac.
+mbedtls_cipher_cmac_reset(ctx); resets mbedtls cipher cmac.
+mbedtls_cipher_cmac_starts(ctx, key, keybits); starts mbedtls cipher cmac.
+mbedtls_cipher_cmac_update(ctx, input, ilen); updates mbedtls cipher cmac.
+mbedtls_cipher_crypt(ctx, iv, iv_len, input, ilen, output, olen); encrypts or decrypts data using the configured cipher.
+mbedtls_cipher_finish(ctx, output, olen); finishes mbedtls cipher.
+mbedtls_cipher_free(ctx); frees mbedtls cipher.
+mbedtls_cipher_info_from_psa(alg, key_type, key_bits, cipher_id); handles the cipher info from psa operation in Mbed TLS.
+mbedtls_cipher_info_from_string(cipher_name); handles the cipher info from string operation in Mbed TLS.
+mbedtls_cipher_info_from_type(cipher_type); handles the cipher info from type operation in Mbed TLS.
+mbedtls_cipher_info_from_values(cipher_id, key_bitlen, mode); handles the cipher info from values operation in Mbed TLS.
+mbedtls_cipher_init(ctx); initializes mbedtls cipher.
+mbedtls_cipher_list(); handles the cipher list operation in Mbed TLS.
+mbedtls_cipher_reset(ctx); resets mbedtls cipher.
+mbedtls_cipher_set_iv(ctx, iv, iv_len); sets mbedtls cipher iv.
+mbedtls_cipher_set_padding_mode(ctx, mode); sets mbedtls cipher padding mode.
+mbedtls_cipher_setkey(ctx, key, key_bitlen, operation); sets the key for cipher.
+mbedtls_cipher_setup(ctx, cipher_info); initializes mbedtls cipher.
+mbedtls_cipher_setup_psa(ctx, cipher_info, taglen); initializes mbedtls cipher psa.
+mbedtls_cipher_update(ctx, input, ilen, output, olen); updates mbedtls cipher.
+mbedtls_cipher_update_ad(ctx, ad, ad_len); updates mbedtls cipher ad.
+mbedtls_cipher_values_from_psa(alg, key_type, key_bits, mode, cipher_id); handles the cipher values from psa operation in Mbed TLS.
+mbedtls_cipher_write_tag(ctx, tag, tag_len); writes mbedtls cipher tag.
+mbedtls_ct_base64_dec_value(c); handles the ct base64 dec value operation in Mbed TLS.
+mbedtls_ct_base64_enc_char(value); handles the ct base64 enc char operation in Mbed TLS.
+mbedtls_ct_hmac(key, mac_alg, add_data, add_data_len, data, data_len_secret, min_data_len, max_data_len, output); handles the ct hmac operation in Mbed TLS.
+mbedtls_ct_memcmp(a, b, n); handles the ct memcmp operation in Mbed TLS.
+mbedtls_ct_memcmp_partial(a, b, n, skip_head, skip_tail); handles the ct memcmp partial operation in Mbed TLS.
+mbedtls_ct_memcpy_if(condition, dest, src1, src2, len); handles the ct memcpy if operation in Mbed TLS.
+mbedtls_ct_memcpy_offset(dest, src, offset, offset_min, offset_max, len); handles the ct memcpy offset operation in Mbed TLS.
+mbedtls_ct_memmove_left(start, total, offset); handles the ct memmove left operation in Mbed TLS.
+mbedtls_ct_zeroize_if(condition, buf, len); handles the ct zeroize if operation in Mbed TLS.
+mbedtls_ctr_drbg_free(ctx); frees mbedtls ctr drbg.
+mbedtls_ctr_drbg_init(ctx); initializes mbedtls ctr drbg.
+mbedtls_ctr_drbg_random(p_rng, output, output_len); handles the ctr drbg random operation in Mbed TLS.
+mbedtls_ctr_drbg_random_with_add(p_rng, output, output_len, additional, add_len); adds mbedtls ctr drbg random with.
+mbedtls_ctr_drbg_reseed(ctx, additional, len); handles the ctr drbg reseed operation in Mbed TLS.
+mbedtls_ctr_drbg_seed(ctx, f_entropy, p_entropy, custom, len); handles the ctr drbg seed operation in Mbed TLS.
+mbedtls_ctr_drbg_set_entropy_len(ctx, len); sets mbedtls ctr drbg entropy len.
+mbedtls_ctr_drbg_set_nonce_len(ctx, len); sets mbedtls ctr drbg nonce len.
+mbedtls_ctr_drbg_set_prediction_resistance(ctx, resistance); sets mbedtls ctr drbg prediction resistance.
+mbedtls_ctr_drbg_set_reseed_interval(ctx, interval); sets mbedtls ctr drbg reseed interval.
+mbedtls_ctr_drbg_update(ctx, additional, add_len); updates mbedtls ctr drbg.
+mbedtls_debug_print_buf(ssl, level, file, line, text, buf, len); prints mbedtls debug buf.
+mbedtls_debug_print_crt(ssl, level, file, line, text, crt); prints mbedtls debug crt.
+mbedtls_debug_print_ecp(ssl, level, file, line, text, X); prints mbedtls debug ecp.
+mbedtls_debug_print_mpi(ssl, level, file, line, text, X); prints mbedtls debug mpi.
+mbedtls_debug_print_msg(ssl, level, file, line, format); prints mbedtls debug msg.
+mbedtls_debug_print_ret(ssl, level, file, line, text, ret); prints mbedtls debug ret.
+mbedtls_debug_printf_ecdh(ssl, level, file, line, ecdh, attr); handles the debug printf ecdh operation in Mbed TLS.
+mbedtls_debug_set_threshold(threshold); sets mbedtls debug threshold.
+mbedtls_des3_crypt_cbc(ctx, mode, length, iv, input, output); encrypts or decrypts data using DES3-CBC.
+mbedtls_des3_crypt_ecb(ctx, input, output); encrypts or decrypts data using DES3-ECB.
+mbedtls_des3_free(ctx); frees mbedtls des3.
+mbedtls_des3_init(ctx); initializes mbedtls des3.
+mbedtls_des3_set2key_dec(ctx, key); handles the des3 set2key dec operation in Mbed TLS.
+mbedtls_des3_set2key_enc(ctx, key); handles the des3 set2key enc operation in Mbed TLS.
+mbedtls_des3_set3key_dec(ctx, key); handles the des3 set3key dec operation in Mbed TLS.
+mbedtls_des3_set3key_enc(ctx, key); handles the des3 set3key enc operation in Mbed TLS.
+mbedtls_des_crypt_cbc(ctx, mode, length, iv, input, output); encrypts or decrypts data using DES-CBC.
+mbedtls_des_crypt_ecb(ctx, input, output); encrypts or decrypts data using DES-ECB.
+mbedtls_des_free(ctx); frees mbedtls des.
+mbedtls_des_init(ctx); initializes mbedtls des.
+mbedtls_des_key_check_key_parity(key); checks mbedtls des key key parity.
+mbedtls_des_key_check_weak(key); checks mbedtls des key weak.
+mbedtls_des_key_set_parity(key); sets mbedtls des key parity.
+mbedtls_des_setkey(SK, key); sets the key for des.
+mbedtls_des_setkey_dec(ctx, key); sets the decryption key for des.
+mbedtls_des_setkey_enc(ctx, key); sets the encryption key for des.
+mbedtls_dhm_calc_secret(ctx, output, output_size, olen, f_rng, p_rng); handles the dhm calc secret operation in Mbed TLS.
+mbedtls_dhm_free(ctx); frees mbedtls dhm.
+mbedtls_dhm_get_bitlen(ctx); gets mbedtls dhm bitlen.
+mbedtls_dhm_get_len(ctx); gets mbedtls dhm len.
+mbedtls_dhm_get_value(ctx, param, dest); gets mbedtls dhm value.
+mbedtls_dhm_init(ctx); initializes mbedtls dhm.
+mbedtls_dhm_make_params(ctx, x_size, output, olen, f_rng, p_rng); handles the dhm make params operation in Mbed TLS.
+mbedtls_dhm_make_public(ctx, x_size, output, olen, f_rng, p_rng); handles the dhm make public operation in Mbed TLS.
+mbedtls_dhm_parse_dhm(dhm, dhmin, dhminlen); parses mbedtls dhm dhm.
+mbedtls_dhm_read_params(ctx, p, end); reads mbedtls dhm params.
+mbedtls_dhm_read_public(ctx, input, ilen); reads mbedtls dhm public.
+mbedtls_dhm_set_group(ctx, P, G); sets mbedtls dhm group.
+mbedtls_ecc_group_from_psa(family, bits); handles the ecc group from psa operation in Mbed TLS.
+mbedtls_ecc_group_to_psa(grpid, bits); handles the ecc group to psa operation in Mbed TLS.
+mbedtls_ecdh_calc_secret(ctx, olen, buf, blen, f_rng, p_rng); handles the ecdh calc secret operation in Mbed TLS.
+mbedtls_ecdh_can_do(gid); handles the ecdh can do operation in Mbed TLS.
+mbedtls_ecdh_compute_shared(grp, z, Q, d, f_rng, p_rng); computes mbedtls ecdh shared.
+mbedtls_ecdh_enable_restart(ctx); enables mbedtls ecdh restart.
+mbedtls_ecdh_free(ctx); frees mbedtls ecdh.
+mbedtls_ecdh_gen_public(grp, d, Q, f_rng, p_rng); handles the ecdh gen public operation in Mbed TLS.
+mbedtls_ecdh_get_grp_id(ctx); returns the id of mbedtls ecdh get grp.
+mbedtls_ecdh_get_params(ctx, key, side); gets mbedtls ecdh params.
+mbedtls_ecdh_init(ctx); initializes mbedtls ecdh.
+mbedtls_ecdh_make_params(ctx, olen, buf, blen, f_rng, p_rng); handles the ecdh make params operation in Mbed TLS.
+mbedtls_ecdh_make_public(ctx, olen, buf, blen, f_rng, p_rng); handles the ecdh make public operation in Mbed TLS.
+mbedtls_ecdh_read_params(ctx, buf, end); reads mbedtls ecdh params.
+mbedtls_ecdh_read_public(ctx, buf, blen); reads mbedtls ecdh public.
+mbedtls_ecdh_setup(ctx, grp_id); initializes mbedtls ecdh.
+mbedtls_ecdsa_can_do(gid); handles the ecdsa can do operation in Mbed TLS.
+mbedtls_ecdsa_der_to_raw(bits, der, der_len, raw, raw_size, raw_len); handles the ecdsa der to raw operation in Mbed TLS.
+mbedtls_ecdsa_free(ctx); frees mbedtls ecdsa.
+mbedtls_ecdsa_from_keypair(ctx, key); handles the ecdsa from keypair operation in Mbed TLS.
+mbedtls_ecdsa_genkey(ctx, gid, f_rng, p_rng); handles the ecdsa genkey operation in Mbed TLS.
+mbedtls_ecdsa_init(ctx); initializes mbedtls ecdsa.
+mbedtls_ecdsa_raw_to_der(bits, raw, raw_len, der, der_size, der_len); handles the ecdsa raw to der operation in Mbed TLS.
+mbedtls_ecdsa_read_signature(ctx, hash, hlen, sig, slen); reads mbedtls ecdsa signature.
+mbedtls_ecdsa_read_signature_restartable(ctx, hash, hlen, sig, slen, rs_ctx); reads mbedtls ecdsa signature restartable.
+mbedtls_ecdsa_restart_free(ctx); frees mbedtls ecdsa restart.
+mbedtls_ecdsa_restart_init(ctx); initializes mbedtls ecdsa restart.
+mbedtls_ecdsa_sign(grp, r, s, d, buf, blen, f_rng, p_rng); signs mbedtls ecdsa.
+mbedtls_ecdsa_sign_det_ext(grp, r, s, d, buf, blen, md_alg, f_rng_blind, p_rng_blind); signs mbedtls ecdsa det ext.
+mbedtls_ecdsa_sign_det_restartable(grp, r, s, d, buf, blen, md_alg, f_rng_blind, p_rng_blind, rs_ctx); signs mbedtls ecdsa det restartable.
+mbedtls_ecdsa_sign_restartable(grp, r, s, d, buf, blen, f_rng, p_rng, f_rng_blind, p_rng_blind, rs_ctx); signs mbedtls ecdsa restartable.
+mbedtls_ecdsa_verify(grp, buf, blen, Q, r, s); verifies mbedtls ecdsa.
+mbedtls_ecdsa_verify_restartable(grp, buf, blen, Q, r, s, rs_ctx); verifies mbedtls ecdsa restartable.
+mbedtls_ecdsa_write_signature(ctx, md_alg, hash, hlen, sig, sig_size, slen, f_rng, p_rng); writes mbedtls ecdsa signature.
+mbedtls_ecdsa_write_signature_restartable(ctx, md_alg, hash, hlen, sig, sig_size, slen, f_rng, p_rng, rs_ctx); writes mbedtls ecdsa signature restartable.
+mbedtls_ecjpake_check(ctx); checks mbedtls ecjpake.
+mbedtls_ecjpake_derive_secret(ctx, buf, len, olen, f_rng, p_rng); derives mbedtls ecjpake secret.
+mbedtls_ecjpake_free(ctx); frees mbedtls ecjpake.
+mbedtls_ecjpake_init(ctx); initializes mbedtls ecjpake.
+mbedtls_ecjpake_read_round_one(ctx, buf, len); reads mbedtls ecjpake round one.
+mbedtls_ecjpake_read_round_two(ctx, buf, len); reads mbedtls ecjpake round two.
+mbedtls_ecjpake_set_point_format(ctx, point_format); sets mbedtls ecjpake point format.
+mbedtls_ecjpake_setup(ctx, role, hash, curve, secret, len); initializes mbedtls ecjpake.
+mbedtls_ecjpake_write_round_one(ctx, buf, len, olen, f_rng, p_rng); writes mbedtls ecjpake round one.
+mbedtls_ecjpake_write_round_two(ctx, buf, len, olen, f_rng, p_rng); writes mbedtls ecjpake round two.
+mbedtls_ecjpake_write_shared_key(ctx, buf, len, olen, f_rng, p_rng); writes mbedtls ecjpake shared key.
+mbedtls_ecp_check_budget(grp, rs_ctx, ops); checks mbedtls ecp budget.
+mbedtls_ecp_check_privkey(grp, d); checks mbedtls ecp privkey.
+mbedtls_ecp_check_pub_priv(pub, prv, f_rng, p_rng); checks mbedtls ecp pub priv.
+mbedtls_ecp_check_pubkey(grp, pt); checks mbedtls ecp pubkey.
+mbedtls_ecp_copy(P, Q); copies mbedtls ecp.
+mbedtls_ecp_curve_info_from_grp_id(grp_id); returns the id of mbedtls ecp curve info from grp.
+mbedtls_ecp_curve_info_from_name(name); returns the name of mbedtls ecp curve info from.
+mbedtls_ecp_curve_info_from_tls_id(tls_id); returns the id of mbedtls ecp curve info from tls.
+mbedtls_ecp_curve_list(); handles the ecp curve list operation in Mbed TLS.
+mbedtls_ecp_export(key, grp, d, Q); exports mbedtls ecp.
+mbedtls_ecp_gen_key(grp_id, key, f_rng, p_rng); handles the ecp gen key operation in Mbed TLS.
+mbedtls_ecp_gen_keypair(grp, d, Q, f_rng, p_rng); handles the ecp gen keypair operation in Mbed TLS.
+mbedtls_ecp_gen_keypair_base(grp, G, d, Q, f_rng, p_rng); handles the ecp gen keypair base operation in Mbed TLS.
+mbedtls_ecp_gen_privkey(grp, d, f_rng, p_rng); handles the ecp gen privkey operation in Mbed TLS.
+mbedtls_ecp_gen_privkey_mx(high_bit, d, f_rng, p_rng); generate a private key on a Montgomery curve (Curve25519 or Curve448).
+mbedtls_ecp_get_type(grp); gets mbedtls ecp type.
+mbedtls_ecp_get_variant(); gets mbedtls ecp variant.
+mbedtls_ecp_group_copy(dst, src); copies mbedtls ecp group.
+mbedtls_ecp_group_free(grp); frees mbedtls ecp group.
+mbedtls_ecp_group_init(grp); initializes mbedtls ecp group.
+mbedtls_ecp_group_load(grp, id); loads mbedtls ecp group.
+mbedtls_ecp_grp_id_list(); handles the ecp grp id list operation in Mbed TLS.
+mbedtls_ecp_is_zero(pt); checks whether mbedtls ecp zero.
+mbedtls_ecp_keypair_calc_public(key, f_rng, p_rng); handles the ecp keypair calc public operation in Mbed TLS.
+mbedtls_ecp_keypair_free(key); frees mbedtls ecp keypair.
+mbedtls_ecp_keypair_get_group_id(key); returns the id of mbedtls ecp keypair get group.
+mbedtls_ecp_keypair_init(key); initializes mbedtls ecp keypair.
+mbedtls_ecp_mul(grp, R, m, P, f_rng, p_rng); handles the ecp mul operation in Mbed TLS.
+mbedtls_ecp_mul_restartable(grp, R, m, P, f_rng, p_rng, rs_ctx); handles the ecp mul restartable operation in Mbed TLS.
+mbedtls_ecp_muladd(grp, R, m, P, n, Q); handles the ecp muladd operation in Mbed TLS.
+mbedtls_ecp_muladd_restartable(grp, R, m, P, n, Q, rs_ctx); handles the ecp muladd restartable operation in Mbed TLS.
+mbedtls_ecp_point_cmp(P, Q); handles the ecp point cmp operation in Mbed TLS.
+mbedtls_ecp_point_free(pt); frees mbedtls ecp point.
+mbedtls_ecp_point_init(pt); initializes mbedtls ecp point.
+mbedtls_ecp_point_read_binary(grp, pt, buf, ilen); reads mbedtls ecp point binary.
+mbedtls_ecp_point_read_string(P, radix, x, y); reads mbedtls ecp point string.
+mbedtls_ecp_point_write_binary(grp, P, format, olen, buf, buflen); writes mbedtls ecp point binary.
+mbedtls_ecp_read_key(grp_id, key, buf, buflen); reads mbedtls ecp key.
+mbedtls_ecp_restart_free(ctx); frees mbedtls ecp restart.
+mbedtls_ecp_restart_init(ctx); initializes mbedtls ecp restart.
+mbedtls_ecp_restart_is_enabled(); reports whether mbedtls ecp restart is is enabled.
+mbedtls_ecp_set_max_ops(max_ops); sets mbedtls ecp max ops.
+mbedtls_ecp_set_public_key(grp_id, key, Q); sets mbedtls ecp public key.
+mbedtls_ecp_set_zero(pt); sets mbedtls ecp zero.
+mbedtls_ecp_tls_read_group(grp, buf, len); reads mbedtls ecp tls group.
+mbedtls_ecp_tls_read_group_id(grp, buf, len); returns the id of mbedtls ecp tls read group.
+mbedtls_ecp_tls_read_point(grp, pt, buf, buf_len); reads mbedtls ecp tls point.
+mbedtls_ecp_tls_write_group(grp, olen, buf, blen); writes mbedtls ecp tls group.
+mbedtls_ecp_tls_write_point(grp, pt, format, olen, buf, blen); writes mbedtls ecp tls point.
+mbedtls_ecp_write_key(key, buf, buflen); writes mbedtls ecp key.
+mbedtls_ecp_write_key_ext(key, olen, buf, buflen); writes mbedtls ecp key ext.
+mbedtls_ecp_write_public_key(key, format, olen, buf, buflen); writes mbedtls ecp public key.
+mbedtls_entropy_add_source(ctx, f_source, p_source, threshold, strong); adds mbedtls entropy source.
+mbedtls_entropy_free(ctx); frees mbedtls entropy.
+mbedtls_entropy_func(data, output, len); handles the entropy func operation in Mbed TLS.
+mbedtls_entropy_gather(ctx); handles the entropy gather operation in Mbed TLS.
+mbedtls_entropy_init(ctx); initializes mbedtls entropy.
+mbedtls_entropy_update_manual(ctx, data, len); updates mbedtls entropy manual.
+mbedtls_free(ptr); frees mbedtls.
+mbedtls_gcm_auth_decrypt(ctx, length, iv, iv_len, add, add_len, tag, tag_len, input, output); decrypts mbedtls gcm auth.
+mbedtls_gcm_crypt_and_tag(ctx, mode, length, iv, iv_len, add, add_len, input, output, tag_len, tag); encrypts or decrypts data using GCM AND-TAG.
+mbedtls_gcm_finish(ctx, output, output_size, output_length, tag, tag_len); finishes mbedtls gcm.
+mbedtls_gcm_free(ctx); frees mbedtls gcm.
+mbedtls_gcm_init(ctx); initializes mbedtls gcm.
+mbedtls_gcm_setkey(ctx, cipher, key, keybits); sets the key for gcm.
+mbedtls_gcm_starts(ctx, mode, iv, iv_len); starts mbedtls gcm.
+mbedtls_gcm_update(ctx, input, input_length, output, output_size, output_length); updates mbedtls gcm.
+mbedtls_gcm_update_ad(ctx, add, add_len); updates mbedtls gcm ad.
+mbedtls_hardware_poll(data, output, len, olen); polls mbedtls hardware.
+mbedtls_high_level_strerr(error_code); handles the high level strerr operation in Mbed TLS.
+mbedtls_hkdf(md, salt, salt_len, ikm, ikm_len, info, info_len, okm, okm_len); handles the hkdf operation in Mbed TLS.
+mbedtls_hkdf_expand(md, prk, prk_len, info, info_len, okm, okm_len); handles the hkdf expand operation in Mbed TLS.
+mbedtls_hkdf_extract(md, salt, salt_len, ikm, ikm_len, prk); extracts mbedtls hkdf.
+mbedtls_hmac_drbg_free(ctx); frees mbedtls hmac drbg.
+mbedtls_hmac_drbg_init(ctx); initializes mbedtls hmac drbg.
+mbedtls_hmac_drbg_random(p_rng, output, out_len); handles the hmac drbg random operation in Mbed TLS.
+mbedtls_hmac_drbg_random_with_add(p_rng, output, out_len, additional, add_len); adds mbedtls hmac drbg random with.
+mbedtls_hmac_drbg_reseed(ctx, additional, len); handles the hmac drbg reseed operation in Mbed TLS.
+mbedtls_hmac_drbg_seed(ctx, md_info, f_entropy, p_entropy, custom, len); handles the hmac drbg seed operation in Mbed TLS.
+mbedtls_hmac_drbg_seed_buf(ctx, md_info, data, data_len); handles the hmac drbg seed buf operation in Mbed TLS.
+mbedtls_hmac_drbg_set_entropy_len(ctx, len); sets mbedtls hmac drbg entropy len.
+mbedtls_hmac_drbg_set_prediction_resistance(ctx, resistance); sets mbedtls hmac drbg prediction resistance.
+mbedtls_hmac_drbg_set_reseed_interval(ctx, interval); sets mbedtls hmac drbg reseed interval.
+mbedtls_hmac_drbg_update(ctx, additional, add_len); updates mbedtls hmac drbg.
+mbedtls_internal_aes_decrypt(ctx, input, output); decrypts mbedtls internal aes.
+mbedtls_internal_aes_encrypt(ctx, input, output); encrypts mbedtls internal aes.
+mbedtls_internal_md5_process(ctx, data); processes mbedtls internal md5.
+mbedtls_internal_ripemd160_process(ctx, data); processes mbedtls internal ripemd160.
+mbedtls_internal_sha1_process(ctx, data); processes mbedtls internal sha1.
+mbedtls_internal_sha256_process(ctx, data); processes mbedtls internal sha256.
+mbedtls_internal_sha512_process(ctx, data); processes mbedtls internal sha512.
+mbedtls_lmots_calculate_public_key(ctx, priv_ctx); calculates mbedtls lmots public key.
+mbedtls_lmots_calculate_public_key_candidate(params, msg, msg_size, sig, sig_size, out, out_size, out_len); calculates mbedtls lmots public key candidate.
+mbedtls_lmots_export_public_key(ctx, key, key_size, key_len); exports mbedtls lmots public key.
+mbedtls_lmots_generate_private_key(ctx, type, I_key_identifier, q_leaf_identifier, seed, seed_size); generates mbedtls lmots private key.
+mbedtls_lmots_import_public_key(ctx, key, key_len); imports mbedtls lmots public key.
+mbedtls_lmots_private_free(ctx); frees mbedtls lmots private.
+mbedtls_lmots_private_init(ctx); initializes mbedtls lmots private.
+mbedtls_lmots_public_free(ctx); frees mbedtls lmots public.
+mbedtls_lmots_public_init(ctx); initializes mbedtls lmots public.
+mbedtls_lmots_sign(ctx, f_rng, p_rng, msg, msg_size, sig, sig_size, sig_len); signs mbedtls lmots.
+mbedtls_lmots_verify(ctx, msg, msg_size, sig, sig_size); verifies mbedtls lmots.
+mbedtls_lms_calculate_public_key(ctx, priv_ctx); calculates mbedtls lms public key.
+mbedtls_lms_error_from_psa(status); handles the lms error from psa operation in Mbed TLS.
+mbedtls_lms_export_public_key(ctx, key, key_size, key_len); exports mbedtls lms public key.
+mbedtls_lms_generate_private_key(ctx, type, otstype, f_rng, p_rng, seed, seed_size); generates mbedtls lms private key.
+mbedtls_lms_import_public_key(ctx, key, key_size); imports mbedtls lms public key.
+mbedtls_lms_private_free(ctx); frees mbedtls lms private.
+mbedtls_lms_private_init(ctx); initializes mbedtls lms private.
+mbedtls_lms_public_free(ctx); frees mbedtls lms public.
+mbedtls_lms_public_init(ctx); initializes mbedtls lms public.
+mbedtls_lms_sign(ctx, f_rng, p_rng, msg, msg_size, sig, sig_size, sig_len); signs mbedtls lms.
+mbedtls_lms_verify(ctx, msg, msg_size, sig, sig_size); verifies mbedtls lms.
+mbedtls_low_level_strerr(error_code); handles the low level strerr operation in Mbed TLS.
+mbedtls_md(md_info, input, ilen, output); handles the md operation in Mbed TLS.
+mbedtls_md5(input, ilen, output); handles the md5 operation in Mbed TLS.
+mbedtls_md5_clone(dst, src); handles the md5 clone operation in Mbed TLS.
+mbedtls_md5_finish(ctx, output); finishes mbedtls md5.
+mbedtls_md5_free(ctx); frees mbedtls md5.
+mbedtls_md5_init(ctx); initializes mbedtls md5.
+mbedtls_md5_starts(ctx); starts mbedtls md5.
+mbedtls_md5_update(ctx, input, ilen); updates mbedtls md5.
+mbedtls_md_clone(dst, src); handles the md clone operation in Mbed TLS.
+mbedtls_md_error_from_psa(status); translation between MD and PSA identifiers (algorithms, errors).
+mbedtls_md_finish(ctx, output); finishes mbedtls md.
+mbedtls_md_free(ctx); frees mbedtls md.
+mbedtls_md_get_name(md_info); returns the name of mbedtls md get.
+mbedtls_md_get_size(md_info); returns the size of mbedtls md get.
+mbedtls_md_get_type(md_info); gets mbedtls md type.
+mbedtls_md_hmac(md_info, key, keylen, input, ilen, output); handles the md hmac operation in Mbed TLS.
+mbedtls_md_hmac_finish(ctx, output); finishes mbedtls md hmac.
+mbedtls_md_hmac_reset(ctx); resets mbedtls md hmac.
+mbedtls_md_hmac_starts(ctx, key, keylen); starts mbedtls md hmac.
+mbedtls_md_hmac_update(ctx, input, ilen); updates mbedtls md hmac.
+mbedtls_md_info_from_ctx(ctx); handles the md info from ctx operation in Mbed TLS.
+mbedtls_md_info_from_string(md_name); handles the md info from string operation in Mbed TLS.
+mbedtls_md_info_from_type(md_type); handles the md info from type operation in Mbed TLS.
+mbedtls_md_init(ctx); initializes mbedtls md.
+mbedtls_md_list(); handles the md list operation in Mbed TLS.
+mbedtls_md_setup(ctx, md_info, hmac); initializes mbedtls md.
+mbedtls_md_starts(ctx); starts mbedtls md.
+mbedtls_md_update(ctx, input, ilen); updates mbedtls md.
+mbedtls_mpi_add_abs(X, A, B); adds mbedtls mpi abs.
+mbedtls_mpi_add_int(X, A, b); adds mbedtls mpi int.
+mbedtls_mpi_add_mpi(X, A, B); adds mbedtls mpi mpi.
+mbedtls_mpi_bitlen(X); handles the mpi bitlen operation in Mbed TLS.
+mbedtls_mpi_cmp_abs(X, Y); handles the mpi cmp abs operation in Mbed TLS.
+mbedtls_mpi_cmp_int(X, z); handles the mpi cmp int operation in Mbed TLS.
+mbedtls_mpi_cmp_mpi(X, Y); handles the mpi cmp mpi operation in Mbed TLS.
+mbedtls_mpi_copy(X, Y); copies mbedtls mpi.
+mbedtls_mpi_core_add(X, A, B, limbs); adds mbedtls mpi core.
+mbedtls_mpi_core_add_if(X, A, limbs, cond); adds mbedtls mpi core if.
+mbedtls_mpi_core_bigendian_to_host(A, A_limbs); handles the mpi core bigendian to host operation in Mbed TLS.
+mbedtls_mpi_core_bitlen(A, A_limbs); handles the mpi core bitlen operation in Mbed TLS.
+mbedtls_mpi_core_check_zero_ct(A, limbs); checks mbedtls mpi core zero ct.
+mbedtls_mpi_core_clz(a); handles the mpi core clz operation in Mbed TLS.
+mbedtls_mpi_core_cond_assign(X, A, limbs, assign); handles the mpi core cond assign operation in Mbed TLS.
+mbedtls_mpi_core_cond_swap(X, Y, limbs, swap); handles the mpi core cond swap operation in Mbed TLS.
+mbedtls_mpi_core_ct_uint_table_lookup(dest, table, limbs, count, index); handles the mpi core ct uint table lookup operation in Mbed TLS.
+mbedtls_mpi_core_exp_mod(X, A, N, AN_limbs, E, E_limbs, RR, T); handles the mpi core exp mod operation in Mbed TLS.
+mbedtls_mpi_core_exp_mod_unsafe(X, A, N, AN_limbs, E, E_limbs, RR, T); handles the mpi core exp mod unsafe operation in Mbed TLS.
+mbedtls_mpi_core_exp_mod_working_limbs(AN_limbs, E_limbs); handles the mpi core exp mod working limbs operation in Mbed TLS.
+mbedtls_mpi_core_fill_random(X, X_limbs, n_bytes, f_rng, p_rng); fills mbedtls mpi core random.
+mbedtls_mpi_core_from_mont_rep(X, A, N, AN_limbs, mm, T); handles the mpi core from mont rep operation in Mbed TLS.
+mbedtls_mpi_core_get_mont_r2_unsafe(X, N); gets mbedtls mpi core mont r2 unsafe.
+mbedtls_mpi_core_lt_ct(A, B, limbs); handles the mpi core lt ct operation in Mbed TLS.
+mbedtls_mpi_core_mla(d, d_len, s, s_len, b); handles the mpi core mla operation in Mbed TLS.
+mbedtls_mpi_core_montmul(X, A, B, B_limbs, N, AN_limbs, mm, T); handles the mpi core montmul operation in Mbed TLS.
+mbedtls_mpi_core_montmul_init(N); initializes mbedtls mpi core montmul.
+mbedtls_mpi_core_mul(X, A, A_limbs, B, B_limbs); handles the mpi core mul operation in Mbed TLS.
+mbedtls_mpi_core_random(X, min, N, limbs, f_rng, p_rng); handles the mpi core random operation in Mbed TLS.
+mbedtls_mpi_core_read_be(X, X_limbs, input, input_length); reads mbedtls mpi core be.
+mbedtls_mpi_core_read_le(X, X_limbs, input, input_length); reads mbedtls mpi core le.
+mbedtls_mpi_core_shift_l(X, limbs, count); handles the mpi core shift l operation in Mbed TLS.
+mbedtls_mpi_core_shift_r(X, limbs, count); handles the mpi core shift r operation in Mbed TLS.
+mbedtls_mpi_core_sub(X, A, B, limbs); handles the mpi core sub operation in Mbed TLS.
+mbedtls_mpi_core_sub_int(X, A, c, limbs); handles the mpi core sub int operation in Mbed TLS.
+mbedtls_mpi_core_to_mont_rep(X, A, N, AN_limbs, mm, rr, T); handles the mpi core to mont rep operation in Mbed TLS.
+mbedtls_mpi_core_uint_le_mpi(min, A, A_limbs); handles the mpi core uint le mpi operation in Mbed TLS.
+mbedtls_mpi_core_write_be(X, X_limbs, output, output_length); writes mbedtls mpi core be.
+mbedtls_mpi_core_write_le(A, A_limbs, output, output_length); writes mbedtls mpi core le.
+mbedtls_mpi_div_int(Q, R, A, b); handles the mpi div int operation in Mbed TLS.
+mbedtls_mpi_div_mpi(Q, R, A, B); handles the mpi div mpi operation in Mbed TLS.
+mbedtls_mpi_exp_mod(X, A, E, N, prec_RR); handles the mpi exp mod operation in Mbed TLS.
+mbedtls_mpi_exp_mod_unsafe(X, A, E, N, prec_RR); handles the mpi exp mod unsafe operation in Mbed TLS.
+mbedtls_mpi_fill_random(X, size, f_rng, p_rng); fills mbedtls mpi random.
+mbedtls_mpi_free(X); frees mbedtls mpi.
+mbedtls_mpi_gcd(G, A, B); handles the mpi gcd operation in Mbed TLS.
+mbedtls_mpi_gen_prime(X, nbits, flags, f_rng, p_rng); handles the mpi gen prime operation in Mbed TLS.
+mbedtls_mpi_get_bit(X, pos); gets mbedtls mpi bit.
+mbedtls_mpi_grow(X, nblimbs); handles the mpi grow operation in Mbed TLS.
+mbedtls_mpi_init(X); initializes mbedtls mpi.
+mbedtls_mpi_inv_mod(X, A, N); handles the mpi inv mod operation in Mbed TLS.
+mbedtls_mpi_is_prime_ext(X, rounds, f_rng, p_rng); checks whether mbedtls mpi prime ext.
+mbedtls_mpi_lsb(X); handles the mpi lsb operation in Mbed TLS.
+mbedtls_mpi_lset(X, z); handles the mpi lset operation in Mbed TLS.
+mbedtls_mpi_lt_mpi_ct(X, Y, ret); handles the mpi lt mpi ct operation in Mbed TLS.
+mbedtls_mpi_mod_int(r, A, b); handles the mpi mod int operation in Mbed TLS.
+mbedtls_mpi_mod_mpi(R, A, B); handles the mpi mod mpi operation in Mbed TLS.
+mbedtls_mpi_mul_int(X, A, b); handles the mpi mul int operation in Mbed TLS.
+mbedtls_mpi_mul_mpi(X, A, B); handles the mpi mul mpi operation in Mbed TLS.
+mbedtls_mpi_random(X, min, N, f_rng, p_rng); handles the mpi random operation in Mbed TLS.
+mbedtls_mpi_read_binary(X, buf, buflen); reads mbedtls mpi binary.
+mbedtls_mpi_read_binary_le(X, buf, buflen); reads mbedtls mpi binary le.
+mbedtls_mpi_read_string(X, radix, s); reads mbedtls mpi string.
+mbedtls_mpi_safe_cond_assign(X, Y, assign); handles the mpi safe cond assign operation in Mbed TLS.
+mbedtls_mpi_safe_cond_swap(X, Y, swap); handles the mpi safe cond swap operation in Mbed TLS.
+mbedtls_mpi_set_bit(X, pos, val); sets mbedtls mpi bit.
+mbedtls_mpi_shift_l(X, count); handles the mpi shift l operation in Mbed TLS.
+mbedtls_mpi_shift_r(X, count); handles the mpi shift r operation in Mbed TLS.
+mbedtls_mpi_shrink(X, nblimbs); handles the mpi shrink operation in Mbed TLS.
+mbedtls_mpi_size(X); returns the size of mbedtls mpi.
+mbedtls_mpi_sub_abs(X, A, B); handles the mpi sub abs operation in Mbed TLS.
+mbedtls_mpi_sub_int(X, A, b); handles the mpi sub int operation in Mbed TLS.
+mbedtls_mpi_sub_mpi(X, A, B); handles the mpi sub mpi operation in Mbed TLS.
+mbedtls_mpi_swap(X, Y); handles the mpi swap operation in Mbed TLS.
+mbedtls_mpi_write_binary(X, buf, buflen); writes mbedtls mpi binary.
+mbedtls_mpi_write_binary_le(X, buf, buflen); writes mbedtls mpi binary le.
+mbedtls_mpi_write_string(X, radix, buf, buflen, olen); writes mbedtls mpi string.
+mbedtls_mps_reader_commit(rd); handles the mps reader commit operation in Mbed TLS.
+mbedtls_mps_reader_feed(rd, new_frag, new_frag_len); handles the mps reader feed operation in Mbed TLS.
+mbedtls_mps_reader_free(rd); frees mbedtls mps reader.
+mbedtls_mps_reader_get(rd, desired, buffer, buflen); gets mbedtls mps reader.
+mbedtls_mps_reader_init(rd, acc, acc_len); initializes mbedtls mps reader.
+mbedtls_mps_reader_reclaim(rd, paused); handles the mps reader reclaim operation in Mbed TLS.
+mbedtls_nist_kw_free(ctx); frees mbedtls nist kw.
+mbedtls_nist_kw_init(ctx); initializes mbedtls nist kw.
+mbedtls_nist_kw_setkey(ctx, cipher, key, keybits, is_wrap); sets the key for nist kw.
+mbedtls_nist_kw_unwrap(ctx, mode, input, in_len, output, out_len, out_size); handles the nist kw unwrap operation in Mbed TLS.
+mbedtls_nist_kw_wrap(ctx, mode, input, in_len, output, out_len, out_size); handles the nist kw wrap operation in Mbed TLS.
+mbedtls_oid_from_numeric_string(oid, oid_str, size); handles the oid from numeric string operation in Mbed TLS.
+mbedtls_oid_get_attr_short_name(oid, short_name); returns the name of mbedtls oid get attr short.
+mbedtls_oid_get_certificate_policies(oid, description); gets mbedtls oid certificate policies.
+mbedtls_oid_get_cipher_alg(oid, cipher_alg); gets mbedtls oid cipher alg.
+mbedtls_oid_get_ec_grp(oid, grp_id); gets mbedtls oid ec grp.
+mbedtls_oid_get_ec_grp_algid(oid, grp_id); gets mbedtls oid ec grp algid.
+mbedtls_oid_get_extended_key_usage(oid, description); gets mbedtls oid extended key usage.
+mbedtls_oid_get_md_alg(oid, md_alg); gets mbedtls oid md alg.
+mbedtls_oid_get_md_hmac(oid, md_hmac); gets mbedtls oid md hmac.
+mbedtls_oid_get_numeric_string(buf, size, oid); gets mbedtls oid numeric string.
+mbedtls_oid_get_oid_by_ec_grp(grp_id, oid, olen); gets mbedtls oid oid by ec grp.
+mbedtls_oid_get_oid_by_ec_grp_algid(grp_id, oid, olen); gets mbedtls oid oid by ec grp algid.
+mbedtls_oid_get_oid_by_md(md_alg, oid, olen); gets mbedtls oid oid by md.
+mbedtls_oid_get_oid_by_pk_alg(pk_alg, oid, olen); gets mbedtls oid oid by pk alg.
+mbedtls_oid_get_oid_by_sig_alg(pk_alg, md_alg, oid, olen); gets mbedtls oid oid by sig alg.
+mbedtls_oid_get_pk_alg(oid, pk_alg); gets mbedtls oid pk alg.
+mbedtls_oid_get_pkcs12_pbe_alg(oid, md_alg, cipher_alg); gets mbedtls oid pkcs12 pbe alg.
+mbedtls_oid_get_sig_alg(oid, md_alg, pk_alg); gets mbedtls oid sig alg.
+mbedtls_oid_get_sig_alg_desc(oid, description); gets mbedtls oid sig alg desc.
+mbedtls_oid_get_x509_ext_type(oid, ext_type); gets mbedtls oid x509 ext type.
+mbedtls_pem_free(ctx); frees mbedtls pem.
+mbedtls_pem_init(ctx); initializes mbedtls pem.
+mbedtls_pem_read_buffer(ctx, header, footer, data, pwd, pwdlen, use_len); reads mbedtls pem buffer.
+mbedtls_pem_write_buffer(header, footer, der_data, der_len, buf, buf_len, olen); writes mbedtls pem buffer.
+mbedtls_pk_can_do(ctx, type); handles the pk can do operation in Mbed TLS.
+mbedtls_pk_can_do_ext(ctx, alg, usage); handles the pk can do ext operation in Mbed TLS.
+mbedtls_pk_check_pair(pub, prv, f_rng, p_rng); checks mbedtls pk pair.
+mbedtls_pk_copy_from_psa(key_id, pk); copies mbedtls pk from psa.
+mbedtls_pk_copy_public_from_psa(key_id, pk); copies mbedtls pk public from psa.
+mbedtls_pk_debug(ctx, items); handles the pk debug operation in Mbed TLS.
+mbedtls_pk_decrypt(ctx, input, ilen, output, olen, osize, f_rng, p_rng); decrypts mbedtls pk.
+mbedtls_pk_ecc_set_group(pk, grp_id); sets mbedtls pk ecc group.
+mbedtls_pk_ecc_set_key(pk, key, key_len); sets mbedtls pk ecc key.
+mbedtls_pk_ecc_set_pubkey(pk, pub, pub_len); sets mbedtls pk ecc pubkey.
+mbedtls_pk_ecc_set_pubkey_from_prv(pk, prv, prv_len, f_rng, p_rng); sets mbedtls pk ecc pubkey from prv.
+mbedtls_pk_encrypt(ctx, input, ilen, output, olen, osize, f_rng, p_rng); encrypts mbedtls pk.
+mbedtls_pk_free(ctx); frees mbedtls pk.
+mbedtls_pk_get_bitlen(ctx); gets mbedtls pk bitlen.
+mbedtls_pk_get_name(ctx); returns the name of mbedtls pk get.
+mbedtls_pk_get_psa_attributes(pk, usage, attributes); gets mbedtls pk psa attributes.
+mbedtls_pk_get_type(ctx); gets mbedtls pk type.
+mbedtls_pk_import_into_psa(pk, attributes, key_id); imports mbedtls pk into psa.
+mbedtls_pk_info_from_type(pk_type); handles the pk info from type operation in Mbed TLS.
+mbedtls_pk_init(ctx); initializes mbedtls pk.
+mbedtls_pk_parse_key(pk, key, keylen, pwd, pwdlen, f_rng, p_rng); parses mbedtls pk key.
+mbedtls_pk_parse_key_pkcs8_encrypted_der(pk, key, keylen, pwd, pwdlen, f_rng, p_rng); parses mbedtls pk key pkcs8 encrypted der.
+mbedtls_pk_parse_public_key(ctx, key, keylen); parses mbedtls pk public key.
+mbedtls_pk_parse_subpubkey(p, end, pk); parses mbedtls pk subpubkey.
+mbedtls_pk_psa_rsa_sign_ext(alg, rsa_ctx, hash, hash_len, sig, sig_size, sig_len); signs mbedtls pk psa rsa ext.
+mbedtls_pk_restart_free(ctx); frees mbedtls pk restart.
+mbedtls_pk_restart_init(ctx); initializes mbedtls pk restart.
+mbedtls_pk_setup(ctx, info); initializes mbedtls pk.
+mbedtls_pk_setup_opaque(ctx, key); initializes mbedtls pk opaque.
+mbedtls_pk_setup_rsa_alt(ctx, key, decrypt_func, sign_func, key_len_func); initializes mbedtls pk rsa alt.
+mbedtls_pk_sign(ctx, md_alg, hash, hash_len, sig, sig_size, sig_len, f_rng, p_rng); signs mbedtls pk.
+mbedtls_pk_sign_ext(pk_type, ctx, md_alg, hash, hash_len, sig, sig_size, sig_len, f_rng, p_rng); signs mbedtls pk ext.
+mbedtls_pk_sign_restartable(ctx, md_alg, hash, hash_len, sig, sig_size, sig_len, f_rng, p_rng, rs_ctx); signs mbedtls pk restartable.
+mbedtls_pk_verify(ctx, md_alg, hash, hash_len, sig, sig_len); verifies mbedtls pk.
+mbedtls_pk_verify_ext(type, options, ctx, md_alg, hash, hash_len, sig, sig_len); verifies mbedtls pk ext.
+mbedtls_pk_verify_restartable(ctx, md_alg, hash, hash_len, sig, sig_len, rs_ctx); verifies mbedtls pk restartable.
+mbedtls_pk_write_key_der(key, buf, size); writes mbedtls pk key der.
+mbedtls_pk_write_key_pem(key, buf, size); writes mbedtls pk key pem.
+mbedtls_pk_write_pubkey(p, start, key); writes mbedtls pk pubkey.
+mbedtls_pk_write_pubkey_der(key, buf, size); writes mbedtls pk pubkey der.
+mbedtls_pk_write_pubkey_pem(key, buf, size); writes mbedtls pk pubkey pem.
+mbedtls_pkcs12_derivation(data, datalen, pwd, pwdlen, salt, saltlen, md_type, id, iterations); handles the pkcs12 derivation operation in Mbed TLS.
+mbedtls_pkcs12_pbe(pbe_params, mode, cipher_type, md_type, pwd, pwdlen, data, len, output); handles the pkcs12 pbe operation in Mbed TLS.
+mbedtls_pkcs12_pbe_ext(pbe_params, mode, cipher_type, md_type, pwd, pwdlen, data, len, output, output_size, output_len); handles the pkcs12 pbe ext operation in Mbed TLS.
+mbedtls_pkcs5_pbes2(pbe_params, mode, pwd, pwdlen, data, datalen, output); handles the pkcs5 pbes2 operation in Mbed TLS.
+mbedtls_pkcs5_pbes2_ext(pbe_params, mode, pwd, pwdlen, data, datalen, output, output_size, output_len); handles the pkcs5 pbes2 ext operation in Mbed TLS.
+mbedtls_pkcs5_pbkdf2_hmac(ctx, password, plen, salt, slen, iteration_count, key_length, output); handles the pkcs5 pbkdf2 hmac operation in Mbed TLS.
+mbedtls_pkcs5_pbkdf2_hmac_ext(md_alg, password, plen, salt, slen, iteration_count, key_length, output); handles the pkcs5 pbkdf2 hmac ext operation in Mbed TLS.
+mbedtls_pkcs7_free(pkcs7); frees mbedtls pkcs7.
+mbedtls_pkcs7_init(pkcs7); initializes mbedtls pkcs7.
+mbedtls_pkcs7_parse_der(pkcs7, buf, buflen); parses mbedtls pkcs7 der.
+mbedtls_pkcs7_signed_data_verify(pkcs7, cert, data, datalen); verifies mbedtls pkcs7 signed data.
+mbedtls_pkcs7_signed_hash_verify(pkcs7, cert, hash, hashlen); hashes mbedtls pkcs7 signed verify.
+mbedtls_platform_set_calloc_free(calloc_func, free_func); sets mbedtls platform calloc free.
+mbedtls_platform_set_exit(exit_func); sets mbedtls platform exit.
+mbedtls_platform_set_printf(printf_func); sets mbedtls platform printf.
+mbedtls_platform_set_setbuf(setbuf_func); sets mbedtls platform setbuf.
+mbedtls_platform_set_snprintf(snprintf_func); sets mbedtls platform snprintf.
+mbedtls_platform_set_vsnprintf(vsnprintf_func); sets mbedtls platform vsnprintf.
+mbedtls_platform_setup(ctx); initializes mbedtls platform.
+mbedtls_platform_teardown(ctx); handles the platform teardown operation in Mbed TLS.
+mbedtls_platform_zeroize(buf, len); handles the platform zeroize operation in Mbed TLS.
+mbedtls_poly1305_finish(ctx, mac); finishes mbedtls poly1305.
+mbedtls_poly1305_free(ctx); frees mbedtls poly1305.
+mbedtls_poly1305_init(ctx); initializes mbedtls poly1305.
+mbedtls_poly1305_mac(key, input, ilen, mac); handles the poly1305 mac operation in Mbed TLS.
+mbedtls_poly1305_starts(ctx, key); starts mbedtls poly1305.
+mbedtls_poly1305_update(ctx, input, ilen); updates mbedtls poly1305.
+mbedtls_psa_aead_abort(operation); handles the psa aead abort operation in Mbed TLS.
+mbedtls_psa_aead_decrypt(attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length, additional_data, additional_data_length, ciphertext, ciphertext_length, plaintext, plaintext_size, plaintext_length); decrypts mbedtls psa aead.
+mbedtls_psa_aead_decrypt_setup(operation, attributes, key_buffer, key_buffer_size, alg); decrypts mbedtls psa aead setup.
+mbedtls_psa_aead_encrypt(attributes, key_buffer, key_buffer_size, alg, nonce, nonce_length, additional_data, additional_data_length, plaintext, plaintext_length, ciphertext, ciphertext_size, ciphertext_length); encrypts mbedtls psa aead.
+mbedtls_psa_aead_encrypt_setup(operation, attributes, key_buffer, key_buffer_size, alg); encrypts mbedtls psa aead setup.
+mbedtls_psa_aead_finish(operation, ciphertext, ciphertext_size, ciphertext_length, tag, tag_size, tag_length); finishes mbedtls psa aead.
+mbedtls_psa_aead_set_lengths(operation, ad_length, plaintext_length); sets mbedtls psa aead lengths.
+mbedtls_psa_aead_set_nonce(operation, nonce, nonce_length); sets mbedtls psa aead nonce.
+mbedtls_psa_aead_update(operation, input, input_length, output, output_size, output_length); updates mbedtls psa aead.
+mbedtls_psa_aead_update_ad(operation, input, input_length); updates mbedtls psa aead ad.
+mbedtls_psa_asymmetric_decrypt(attributes, key_buffer, key_buffer_size, alg, input, input_length, salt, salt_length, output, output_size, output_length); decrypts mbedtls psa asymmetric.
+mbedtls_psa_asymmetric_encrypt(attributes, key_buffer, key_buffer_size, alg, input, input_length, salt, salt_length, output, output_size, output_length); encrypts mbedtls psa asymmetric.
+mbedtls_psa_cipher_abort(operation); handles the psa cipher abort operation in Mbed TLS.
+mbedtls_psa_cipher_decrypt(attributes, key_buffer, key_buffer_size, alg, input, input_length, output, output_size, output_length); decrypts mbedtls psa cipher.
+mbedtls_psa_cipher_decrypt_setup(operation, attributes, key_buffer, key_buffer_size, alg); decrypts mbedtls psa cipher setup.
+mbedtls_psa_cipher_encrypt(attributes, key_buffer, key_buffer_size, alg, iv, iv_length, input, input_length, output, output_size, output_length); encrypts mbedtls psa cipher.
+mbedtls_psa_cipher_encrypt_setup(operation, attributes, key_buffer, key_buffer_size, alg); encrypts mbedtls psa cipher setup.
+mbedtls_psa_cipher_finish(operation, output, output_size, output_length); finishes mbedtls psa cipher.
+mbedtls_psa_cipher_set_iv(operation, iv, iv_length); sets mbedtls psa cipher iv.
+mbedtls_psa_cipher_update(operation, input, input_length, output, output_size, output_length); updates mbedtls psa cipher.
+mbedtls_psa_crypto_configure_entropy_sources(entropy_init, entropy_free); handles the psa crypto configure entropy sources operation in Mbed TLS.
+mbedtls_psa_crypto_free(); frees mbedtls psa crypto.
+mbedtls_psa_ecdsa_sign_hash(attributes, key_buffer, key_buffer_size, alg, hash, hash_length, signature, signature_size, signature_length); signs mbedtls psa ecdsa hash.
+mbedtls_psa_ecdsa_verify_hash(attributes, key_buffer, key_buffer_size, alg, hash, hash_length, signature, signature_length); verifies mbedtls psa ecdsa hash.
+mbedtls_psa_ecjpake_read_round(pake_ctx, buf, len, round); reads mbedtls psa ecjpake round.
+mbedtls_psa_ecjpake_write_round(pake_ctx, buf, len, olen, round); writes mbedtls psa ecjpake round.
+mbedtls_psa_ecp_export_key(type, ecp, data, data_size, data_length); exports mbedtls psa ecp key.
+mbedtls_psa_ecp_export_public_key(attributes, key_buffer, key_buffer_size, data, data_size, data_length); exports mbedtls psa ecp public key.
+mbedtls_psa_ecp_generate_key(attributes, key_buffer, key_buffer_size, key_buffer_length); generates mbedtls psa ecp key.
+mbedtls_psa_ecp_import_key(attributes, data, data_length, key_buffer, key_buffer_size, key_buffer_length, bits); imports mbedtls psa ecp key.
+mbedtls_psa_ecp_load_public_part(ecp); loads mbedtls psa ecp public part.
+mbedtls_psa_ecp_load_representation(type, curve_bits, data, data_length, p_ecp); loads mbedtls psa ecp representation.
+mbedtls_psa_ffdh_export_public_key(attributes, key_buffer, key_buffer_size, data, data_size, data_length); exports mbedtls psa ffdh public key.
+mbedtls_psa_ffdh_generate_key(attributes, key_buffer, key_buffer_size, key_buffer_length); generates mbedtls psa ffdh key.
+mbedtls_psa_ffdh_import_key(attributes, data, data_length, key_buffer, key_buffer_size, key_buffer_length, bits); imports mbedtls psa ffdh key.
+mbedtls_psa_ffdh_key_agreement(attributes, peer_key, peer_key_length, key_buffer, key_buffer_size, shared_secret, shared_secret_size, shared_secret_length); handles the psa ffdh key agreement operation in Mbed TLS.
+mbedtls_psa_get_random(p_rng, output, output_size); gets mbedtls psa random.
+mbedtls_psa_get_stats(stats); gets mbedtls psa stats.
+mbedtls_psa_hash_abort(operation); hashes mbedtls psa abort.
+mbedtls_psa_hash_clone(source_operation, target_operation); hashes mbedtls psa clone.
+mbedtls_psa_hash_compute(alg, input, input_length, hash, hash_size, hash_length); hashes mbedtls psa compute.
+mbedtls_psa_hash_finish(operation, hash, hash_size, hash_length); hashes mbedtls psa finish.
+mbedtls_psa_hash_setup(operation, alg); hashes mbedtls psa setup.
+mbedtls_psa_hash_update(operation, input, input_length); hashes mbedtls psa update.
+mbedtls_psa_interruptible_set_max_ops(max_ops); sets mbedtls psa interruptible max ops.
+mbedtls_psa_key_agreement_ecdh(attributes, key_buffer, key_buffer_size, alg, peer_key, peer_key_length, shared_secret, shared_secret_size, shared_secret_length); handles the psa key agreement ecdh operation in Mbed TLS.
+mbedtls_psa_mac_abort(operation); handles the psa mac abort operation in Mbed TLS.
+mbedtls_psa_mac_compute(attributes, key_buffer, key_buffer_size, alg, input, input_length, mac, mac_size, mac_length); computes mbedtls psa mac.
+mbedtls_psa_mac_sign_finish(operation, mac, mac_size, mac_length); signs mbedtls psa mac finish.
+mbedtls_psa_mac_sign_setup(operation, attributes, key_buffer, key_buffer_size, alg); signs mbedtls psa mac setup.
+mbedtls_psa_mac_update(operation, input, input_length); updates mbedtls psa mac.
+mbedtls_psa_mac_verify_finish(operation, mac, mac_length); verifies mbedtls psa mac finish.
+mbedtls_psa_mac_verify_setup(operation, attributes, key_buffer, key_buffer_size, alg); verifies mbedtls psa mac setup.
+mbedtls_psa_pake_abort(operation); handles the psa pake abort operation in Mbed TLS.
+mbedtls_psa_pake_get_implicit_key(operation, output, output_size, output_length); gets mbedtls psa pake implicit key.
+mbedtls_psa_pake_input(operation, step, input, input_length); handles the psa pake input operation in Mbed TLS.
+mbedtls_psa_pake_output(operation, step, output, output_size, output_length); handles the psa pake output operation in Mbed TLS.
+mbedtls_psa_pake_setup(operation, inputs); initializes mbedtls psa pake.
+mbedtls_psa_platform_get_builtin_key(key_id_value, key_id_owner, lifetime, slot_number); gets mbedtls psa platform builtin key.
+mbedtls_psa_rsa_export_key(type, rsa, data, data_size, data_length); exports mbedtls psa rsa key.
+mbedtls_psa_rsa_export_public_key(attributes, key_buffer, key_buffer_size, data, data_size, data_length); exports mbedtls psa rsa public key.
+mbedtls_psa_rsa_generate_key(attributes, custom_data, custom_data_length, key_buffer, key_buffer_size, key_buffer_length); generates mbedtls psa rsa key.
+mbedtls_psa_rsa_import_key(attributes, data, data_length, key_buffer, key_buffer_size, key_buffer_length, bits); imports mbedtls psa rsa key.
+mbedtls_psa_rsa_load_representation(type, data, data_length, p_rsa); loads mbedtls psa rsa representation.
+mbedtls_psa_rsa_sign_hash(attributes, key_buffer, key_buffer_size, alg, hash, hash_length, signature, signature_size, signature_length); signs mbedtls psa rsa hash.
+mbedtls_psa_rsa_verify_hash(attributes, key_buffer, key_buffer_size, alg, hash, hash_length, signature, signature_length); verifies mbedtls psa rsa hash.
+mbedtls_psa_sign_hash_abort(operation); signs mbedtls psa hash abort.
+mbedtls_psa_sign_hash_complete(operation, signature, signature_size, signature_length); signs mbedtls psa hash complete.
+mbedtls_psa_sign_hash_get_num_ops(operation); signs mbedtls psa hash get num ops.
+mbedtls_psa_sign_hash_start(operation, attributes, key_buffer, key_buffer_size, alg, hash, hash_length); signs mbedtls psa hash start.
+mbedtls_psa_verify_hash_abort(operation); verifies mbedtls psa hash abort.
+mbedtls_psa_verify_hash_complete(operation); verifies mbedtls psa hash complete.
+mbedtls_psa_verify_hash_get_num_ops(operation); verifies mbedtls psa hash get num ops.
+mbedtls_psa_verify_hash_start(operation, attributes, key_buffer, key_buffer_size, alg, hash, hash_length, signature, signature_length); verifies mbedtls psa hash start.
+mbedtls_ripemd160(input, ilen, output); handles the ripemd160 operation in Mbed TLS.
+mbedtls_ripemd160_clone(dst, src); handles the ripemd160 clone operation in Mbed TLS.
+mbedtls_ripemd160_finish(ctx, output); finishes mbedtls ripemd160.
+mbedtls_ripemd160_free(ctx); frees mbedtls ripemd160.
+mbedtls_ripemd160_init(ctx); initializes mbedtls ripemd160.
+mbedtls_ripemd160_starts(ctx); starts mbedtls ripemd160.
+mbedtls_ripemd160_update(ctx, input, ilen); updates mbedtls ripemd160.
+mbedtls_rsa_check_privkey(ctx); checks mbedtls rsa privkey.
+mbedtls_rsa_check_pub_priv(pub, prv); checks mbedtls rsa pub priv.
+mbedtls_rsa_check_pubkey(ctx); checks mbedtls rsa pubkey.
+mbedtls_rsa_complete(ctx); handles the rsa complete operation in Mbed TLS.
+mbedtls_rsa_copy(dst, src); copies mbedtls rsa.
+mbedtls_rsa_deduce_crt(P, Q, D, DP, DQ, QP); handles the rsa deduce crt operation in Mbed TLS.
+mbedtls_rsa_deduce_primes(N, E, D, P, Q); handles the rsa deduce primes operation in Mbed TLS.
+mbedtls_rsa_deduce_private_exponent(P, Q, E, D); handles the rsa deduce private exponent operation in Mbed TLS.
+mbedtls_rsa_export(ctx, N, P, Q, D, E); exports mbedtls rsa.
+mbedtls_rsa_export_crt(ctx, DP, DQ, QP); exports mbedtls rsa crt.
+mbedtls_rsa_export_raw(ctx, N, N_len, P, P_len, Q, Q_len, D, D_len, E, E_len); exports mbedtls rsa raw.
+mbedtls_rsa_free(ctx); frees mbedtls rsa.
+mbedtls_rsa_gen_key(ctx, f_rng, p_rng, nbits, exponent); handles the rsa gen key operation in Mbed TLS.
+mbedtls_rsa_get_bitlen(ctx); gets mbedtls rsa bitlen.
+mbedtls_rsa_get_len(ctx); gets mbedtls rsa len.
+mbedtls_rsa_get_md_alg(ctx); gets mbedtls rsa md alg.
+mbedtls_rsa_get_padding_mode(ctx); gets mbedtls rsa padding mode.
+mbedtls_rsa_import(ctx, N, P, Q, D, E); imports mbedtls rsa.
+mbedtls_rsa_import_raw(ctx, N, N_len, P, P_len, Q, Q_len, D, D_len, E, E_len); imports mbedtls rsa raw.
+mbedtls_rsa_init(ctx); initializes mbedtls rsa.
+mbedtls_rsa_parse_key(rsa, key, keylen); parses mbedtls rsa key.
+mbedtls_rsa_parse_pubkey(rsa, key, keylen); parses mbedtls rsa pubkey.
+mbedtls_rsa_pkcs1_decrypt(ctx, f_rng, p_rng, olen, input, output, output_max_len); decrypts mbedtls rsa pkcs1.
+mbedtls_rsa_pkcs1_encrypt(ctx, f_rng, p_rng, ilen, input, output); encrypts mbedtls rsa pkcs1.
+mbedtls_rsa_pkcs1_sign(ctx, f_rng, p_rng, md_alg, hashlen, hash, sig); signs mbedtls rsa pkcs1.
+mbedtls_rsa_pkcs1_verify(ctx, md_alg, hashlen, hash, sig); verifies mbedtls rsa pkcs1.
+mbedtls_rsa_private(ctx, f_rng, p_rng, input, output); handles the rsa private operation in Mbed TLS.
+mbedtls_rsa_public(ctx, input, output); handles the rsa public operation in Mbed TLS.
+mbedtls_rsa_rsaes_oaep_decrypt(ctx, f_rng, p_rng, label, label_len, olen, input, output, output_max_len); decrypts mbedtls rsa rsaes oaep.
+mbedtls_rsa_rsaes_oaep_encrypt(ctx, f_rng, p_rng, label, label_len, ilen, input, output); encrypts mbedtls rsa rsaes oaep.
+mbedtls_rsa_rsaes_pkcs1_v15_decrypt(ctx, f_rng, p_rng, olen, input, output, output_max_len); decrypts mbedtls rsa rsaes pkcs1 v15.
+mbedtls_rsa_rsaes_pkcs1_v15_encrypt(ctx, f_rng, p_rng, ilen, input, output); encrypts mbedtls rsa rsaes pkcs1 v15.
+mbedtls_rsa_rsassa_pkcs1_v15_sign(ctx, f_rng, p_rng, md_alg, hashlen, hash, sig); signs mbedtls rsa rsassa pkcs1 v15.
+mbedtls_rsa_rsassa_pkcs1_v15_verify(ctx, md_alg, hashlen, hash, sig); verifies mbedtls rsa rsassa pkcs1 v15.
+mbedtls_rsa_rsassa_pss_sign(ctx, f_rng, p_rng, md_alg, hashlen, hash, sig); signs mbedtls rsa rsassa pss.
+mbedtls_rsa_rsassa_pss_sign_ext(ctx, f_rng, p_rng, md_alg, hashlen, hash, saltlen, sig); signs mbedtls rsa rsassa pss ext.
+mbedtls_rsa_rsassa_pss_sign_no_mode_check(ctx, f_rng, p_rng, md_alg, hashlen, hash, sig); signs mbedtls rsa rsassa pss no mode check.
+mbedtls_rsa_rsassa_pss_verify(ctx, md_alg, hashlen, hash, sig); verifies mbedtls rsa rsassa pss.
+mbedtls_rsa_rsassa_pss_verify_ext(ctx, md_alg, hashlen, hash, mgf1_hash_id, expected_salt_len, sig); verifies mbedtls rsa rsassa pss ext.
+mbedtls_rsa_set_padding(ctx, padding, hash_id); sets mbedtls rsa padding.
+mbedtls_rsa_validate_crt(P, Q, D, DP, DQ, QP); handles the rsa validate crt operation in Mbed TLS.
+mbedtls_rsa_validate_params(N, P, Q, D, E, f_rng, p_rng); handles the rsa validate params operation in Mbed TLS.
+mbedtls_rsa_write_key(rsa, start, p); writes mbedtls rsa key.
+mbedtls_rsa_write_pubkey(rsa, start, p); writes mbedtls rsa pubkey.
+mbedtls_sha1(input, ilen, output); handles the sha1 operation in Mbed TLS.
+mbedtls_sha1_clone(dst, src); handles the sha1 clone operation in Mbed TLS.
+mbedtls_sha1_finish(ctx, output); finishes mbedtls sha1.
+mbedtls_sha1_free(ctx); frees mbedtls sha1.
+mbedtls_sha1_init(ctx); initializes mbedtls sha1.
+mbedtls_sha1_starts(ctx); starts mbedtls sha1.
+mbedtls_sha1_update(ctx, input, ilen); updates mbedtls sha1.
+mbedtls_sha256(input, ilen, output, is224); handles the sha256 operation in Mbed TLS.
+mbedtls_sha256_clone(dst, src); handles the sha256 clone operation in Mbed TLS.
+mbedtls_sha256_finish(ctx, output); finishes mbedtls sha256.
+mbedtls_sha256_free(ctx); frees mbedtls sha256.
+mbedtls_sha256_init(ctx); initializes mbedtls sha256.
+mbedtls_sha256_starts(ctx, is224); starts mbedtls sha256.
+mbedtls_sha256_update(ctx, input, ilen); updates mbedtls sha256.
+mbedtls_sha3(id, input, ilen, output, olen); handles the sha3 operation in Mbed TLS.
+mbedtls_sha3_clone(dst, src); handles the sha3 clone operation in Mbed TLS.
+mbedtls_sha3_finish(ctx, output, olen); finishes mbedtls sha3.
+mbedtls_sha3_free(ctx); frees mbedtls sha3.
+mbedtls_sha3_init(ctx); initializes mbedtls sha3.
+mbedtls_sha3_starts(ctx, id); starts mbedtls sha3.
+mbedtls_sha3_update(ctx, input, ilen); updates mbedtls sha3.
+mbedtls_sha512(input, ilen, output, is384); handles the sha512 operation in Mbed TLS.
+mbedtls_sha512_clone(dst, src); handles the sha512 clone operation in Mbed TLS.
+mbedtls_sha512_finish(ctx, output); finishes mbedtls sha512.
+mbedtls_sha512_free(ctx); frees mbedtls sha512.
+mbedtls_sha512_init(ctx); initializes mbedtls sha512.
+mbedtls_sha512_starts(ctx, is384); starts mbedtls sha512.
+mbedtls_sha512_update(ctx, input, ilen); updates mbedtls sha512.
+mbedtls_ssl_add_hs_hdr_to_checksum(ssl, hs_type, total_hs_len); adds mbedtls ssl hs hdr to checksum.
+mbedtls_ssl_add_hs_msg_to_checksum(ssl, hs_type, msg, msg_len); adds mbedtls ssl hs msg to checksum.
+mbedtls_ssl_buffering_free(ssl); frees mbedtls ssl buffering.
+mbedtls_ssl_cache_free(cache); frees mbedtls ssl cache.
+mbedtls_ssl_cache_get(data, session_id, session_id_len, session); gets mbedtls ssl cache.
+mbedtls_ssl_cache_init(cache); initializes mbedtls ssl cache.
+mbedtls_ssl_cache_remove(data, session_id, session_id_len); removes mbedtls ssl cache.
+mbedtls_ssl_cache_set(data, session_id, session_id_len, session); sets mbedtls ssl cache.
+mbedtls_ssl_cache_set_max_entries(cache, max); sets mbedtls ssl cache max entries.
+mbedtls_ssl_check_cert_usage(cert, ciphersuite, recv_endpoint, tls_version, flags); checks mbedtls ssl cert usage.
+mbedtls_ssl_check_curve(ssl, grp_id); checks mbedtls ssl curve.
+mbedtls_ssl_check_curve_tls_id(ssl, tls_id); returns the id of mbedtls ssl check curve tls.
+mbedtls_ssl_check_dtls_clihlo_cookie(ssl, cli_id, cli_id_len, in, in_len, obuf, buf_len, olen); checks mbedtls ssl dtls clihlo cookie.
+mbedtls_ssl_check_pending(ssl); checks mbedtls ssl pending.
+mbedtls_ssl_check_record(ssl, buf, buflen); checks mbedtls ssl record.
+mbedtls_ssl_check_timer(ssl); checks mbedtls ssl timer.
+mbedtls_ssl_cipher_to_psa(mbedtls_cipher_type, taglen, alg, key_type, key_size); handles the ssl cipher to psa operation in Mbed TLS.
+mbedtls_ssl_ciphersuite_from_id(ciphersuite); returns the id of mbedtls ssl ciphersuite from.
+mbedtls_ssl_ciphersuite_from_string(ciphersuite_name); handles the ssl ciphersuite from string operation in Mbed TLS.
+mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info); gets mbedtls ssl ciphersuite cipher key bitlen.
+mbedtls_ssl_ciphersuite_uses_ec(info); handles the ssl ciphersuite uses ec operation in Mbed TLS.
+mbedtls_ssl_ciphersuite_uses_psk(info); handles the ssl ciphersuite uses psk operation in Mbed TLS.
+mbedtls_ssl_close_notify(ssl); closes mbedtls ssl notify.
+mbedtls_ssl_cmp_chk_buf_ptr_fail_args(args); handles the ssl cmp chk buf ptr fail args operation in Mbed TLS.
+mbedtls_ssl_conf_alpn_protocols(conf, protos); handles the ssl conf alpn protocols operation in Mbed TLS.
+mbedtls_ssl_conf_async_private_cb(conf, f_async_sign, f_async_decrypt, f_async_resume, f_async_cancel, async_config_data); handles the ssl conf async private cb operation in Mbed TLS.
+mbedtls_ssl_conf_authmode(conf, authmode); handles the ssl conf authmode operation in Mbed TLS.
+mbedtls_ssl_conf_ca_cb(conf, f_ca_cb, p_ca_cb); handles the ssl conf ca cb operation in Mbed TLS.
+mbedtls_ssl_conf_ca_chain(conf, ca_chain, ca_crl); handles the ssl conf ca chain operation in Mbed TLS.
+mbedtls_ssl_conf_cert_profile(conf, profile); handles the ssl conf cert profile operation in Mbed TLS.
+mbedtls_ssl_conf_cert_req_ca_list(conf, cert_req_ca_list); handles the ssl conf cert req ca list operation in Mbed TLS.
+mbedtls_ssl_conf_cid(conf, len, ignore_other_cid); handles the ssl conf cid operation in Mbed TLS.
+mbedtls_ssl_conf_ciphersuites(conf, ciphersuites); handles the ssl conf ciphersuites operation in Mbed TLS.
+mbedtls_ssl_conf_curves(conf, curve_list); handles the ssl conf curves operation in Mbed TLS.
+mbedtls_ssl_conf_dbg(conf, f_dbg, p_dbg); handles the ssl conf dbg operation in Mbed TLS.
+mbedtls_ssl_conf_dh_param_bin(conf, dhm_P, P_len, dhm_G, G_len); handles the ssl conf dh param bin operation in Mbed TLS.
+mbedtls_ssl_conf_dh_param_ctx(conf, dhm_ctx); handles the ssl conf dh param ctx operation in Mbed TLS.
+mbedtls_ssl_conf_dhm_min_bitlen(conf, bitlen); handles the ssl conf dhm min bitlen operation in Mbed TLS.
+mbedtls_ssl_conf_dtls_anti_replay(conf, mode); handles the ssl conf dtls anti replay operation in Mbed TLS.
+mbedtls_ssl_conf_dtls_badmac_limit(conf, limit); handles the ssl conf dtls badmac limit operation in Mbed TLS.
+mbedtls_ssl_conf_dtls_cookies(conf, f_cookie_write, f_cookie_check, p_cookie); handles the ssl conf dtls cookies operation in Mbed TLS.
+mbedtls_ssl_conf_dtls_srtp_protection_profiles(conf, profiles); handles the ssl conf dtls srtp protection profiles operation in Mbed TLS.
+mbedtls_ssl_conf_early_data(conf, early_data_enabled); handles the ssl conf early data operation in Mbed TLS.
+mbedtls_ssl_conf_encrypt_then_mac(conf, etm); encrypts mbedtls ssl conf then mac.
+mbedtls_ssl_conf_endpoint(conf, endpoint); handles the ssl conf endpoint operation in Mbed TLS.
+mbedtls_ssl_conf_extended_master_secret(conf, ems); handles the ssl conf extended master secret operation in Mbed TLS.
+mbedtls_ssl_conf_get_async_config_data(conf); gets mbedtls ssl conf async config data.
+mbedtls_ssl_conf_groups(conf, group_list); handles the ssl conf groups operation in Mbed TLS.
+mbedtls_ssl_conf_handshake_timeout(conf, min, max); handles the ssl conf handshake timeout operation in Mbed TLS.
+mbedtls_ssl_conf_has_static_psk(conf); checks whether mbedtls ssl conf static psk.
+mbedtls_ssl_conf_legacy_renegotiation(conf, allow_legacy); handles the ssl conf legacy renegotiation operation in Mbed TLS.
+mbedtls_ssl_conf_max_early_data_size(conf, max_early_data_size); returns the size of mbedtls ssl conf max early data.
+mbedtls_ssl_conf_max_frag_len(conf, mfl_code); handles the ssl conf max frag len operation in Mbed TLS.
+mbedtls_ssl_conf_max_version(conf, major, minor); returns the version of mbedtls ssl conf max.
+mbedtls_ssl_conf_min_version(conf, major, minor); returns the version of mbedtls ssl conf min.
+mbedtls_ssl_conf_new_session_tickets(conf, num_tickets); handles the ssl conf new session tickets operation in Mbed TLS.
+mbedtls_ssl_conf_own_cert(conf, own_cert, pk_key); handles the ssl conf own cert operation in Mbed TLS.
+mbedtls_ssl_conf_preference_order(conf, order); handles the ssl conf preference order operation in Mbed TLS.
+mbedtls_ssl_conf_psk(conf, psk, psk_len, psk_identity, psk_identity_len); handles the ssl conf psk operation in Mbed TLS.
+mbedtls_ssl_conf_psk_cb(conf, f_psk, p_psk); handles the ssl conf psk cb operation in Mbed TLS.
+mbedtls_ssl_conf_psk_opaque(conf, psk, psk_identity, psk_identity_len); handles the ssl conf psk opaque operation in Mbed TLS.
+mbedtls_ssl_conf_read_timeout(conf, timeout); reads mbedtls ssl conf timeout.
+mbedtls_ssl_conf_rng(conf, f_rng, p_rng); handles the ssl conf rng operation in Mbed TLS.
+mbedtls_ssl_conf_session_cache(conf, p_cache, f_get_cache, f_set_cache); handles the ssl conf session cache operation in Mbed TLS.
+mbedtls_ssl_conf_session_tickets(conf, use_tickets); handles the ssl conf session tickets operation in Mbed TLS.
+mbedtls_ssl_conf_session_tickets_cb(conf, f_ticket_write, f_ticket_parse, p_ticket); handles the ssl conf session tickets cb operation in Mbed TLS.
+mbedtls_ssl_conf_sig_algs(conf, sig_algs); handles the ssl conf sig algs operation in Mbed TLS.
+mbedtls_ssl_conf_sig_hashes(conf, hashes); handles the ssl conf sig hashes operation in Mbed TLS.
+mbedtls_ssl_conf_sni(conf, f_sni, p_sni); handles the ssl conf sni operation in Mbed TLS.
+mbedtls_ssl_conf_srtp_mki_value_supported(conf, support_mki_value); handles the ssl conf srtp mki value supported operation in Mbed TLS.
+mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(conf, signal_new_session_tickets); enables mbedtls ssl conf tls13 signal new session tickets.
+mbedtls_ssl_conf_tls13_key_exchange_modes(conf, kex_modes); handles the ssl conf tls13 key exchange modes operation in Mbed TLS.
+mbedtls_ssl_conf_transport(conf, transport); handles the ssl conf transport operation in Mbed TLS.
+mbedtls_ssl_conf_verify(conf, f_vrfy, p_vrfy); verifies mbedtls ssl conf.
+mbedtls_ssl_config_defaults(conf, endpoint, transport, preset); handles the ssl config defaults operation in Mbed TLS.
+mbedtls_ssl_config_free(conf); frees mbedtls ssl config.
+mbedtls_ssl_config_init(conf); initializes mbedtls ssl config.
+mbedtls_ssl_context_load(context, buf, len); loads mbedtls ssl context.
+mbedtls_ssl_context_save(ssl, buf, buf_len, olen); saves mbedtls ssl context.
+mbedtls_ssl_cookie_check(p_ctx, cookie, cookie_len, cli_id, cli_id_len); checks mbedtls ssl cookie.
+mbedtls_ssl_cookie_free(ctx); frees mbedtls ssl cookie.
+mbedtls_ssl_cookie_init(ctx); initializes mbedtls ssl cookie.
+mbedtls_ssl_cookie_set_timeout(ctx, delay); sets mbedtls ssl cookie timeout.
+mbedtls_ssl_cookie_setup(ctx, f_rng, p_rng); initializes mbedtls ssl cookie.
+mbedtls_ssl_cookie_write(p_ctx, p, end, cli_id, cli_id_len); writes mbedtls ssl cookie.
+mbedtls_ssl_decrypt_buf(ssl, transform, rec); decrypts mbedtls ssl buf.
+mbedtls_ssl_derive_keys(ssl); derives mbedtls ssl keys.
+mbedtls_ssl_dtls_replay_check(ssl); checks mbedtls ssl dtls replay.
+mbedtls_ssl_dtls_replay_reset(ssl); resets mbedtls ssl dtls replay.
+mbedtls_ssl_dtls_replay_update(ssl); updates mbedtls ssl dtls replay.
+mbedtls_ssl_dtls_srtp_set_mki_value(ssl, mki_value, mki_len); sets mbedtls ssl dtls srtp mki value.
+mbedtls_ssl_early_data_status_str(in); handles the ssl early data status str operation in Mbed TLS.
+mbedtls_ssl_encrypt_buf(ssl, transform, rec, f_rng, p_rng); encrypts mbedtls ssl buf.
+mbedtls_ssl_fetch_input(ssl, nb_want); fetches mbedtls ssl input.
+mbedtls_ssl_finish_handshake_msg(ssl, buf_len, msg_len); finishes mbedtls ssl handshake msg.
+mbedtls_ssl_flight_free(flight); frees mbedtls ssl flight.
+mbedtls_ssl_flight_transmit(ssl); handles the ssl flight transmit operation in Mbed TLS.
+mbedtls_ssl_flush_output(ssl); flushes mbedtls ssl output.
+mbedtls_ssl_free(ssl); frees mbedtls ssl.
+mbedtls_ssl_get_alpn_protocol(ssl); gets mbedtls ssl alpn protocol.
+mbedtls_ssl_get_async_operation_data(ssl); gets mbedtls ssl async operation data.
+mbedtls_ssl_get_bytes_avail(ssl); gets mbedtls ssl bytes avail.
+mbedtls_ssl_get_ciphersuite(ssl); gets mbedtls ssl ciphersuite.
+mbedtls_ssl_get_ciphersuite_id(ciphersuite_name); returns the id of mbedtls ssl get ciphersuite.
+mbedtls_ssl_get_ciphersuite_id_from_ssl(ssl); gets mbedtls ssl ciphersuite id from ssl.
+mbedtls_ssl_get_ciphersuite_name(ciphersuite_id); returns the name of mbedtls ssl get ciphersuite.
+mbedtls_ssl_get_ciphersuite_sig_alg(info); gets mbedtls ssl ciphersuite sig alg.
+mbedtls_ssl_get_ciphersuite_sig_pk_alg(info); gets mbedtls ssl ciphersuite sig pk alg.
+mbedtls_ssl_get_ciphersuite_sig_pk_psa_alg(info); gets mbedtls ssl ciphersuite sig pk psa alg.
+mbedtls_ssl_get_ciphersuite_sig_pk_psa_usage(info); gets mbedtls ssl ciphersuite sig pk psa usage.
+mbedtls_ssl_get_current_mtu(ssl); gets mbedtls ssl current mtu.
+mbedtls_ssl_get_curve_name_from_tls_id(tls_id); returns the id of mbedtls ssl get curve name from tls.
+mbedtls_ssl_get_dtls_srtp_negotiation_result(ssl, dtls_srtp_info); protection profile and MKI value.
+mbedtls_ssl_get_early_data_status(ssl); returns the status of mbedtls ssl get early data.
+mbedtls_ssl_get_ecp_group_id_from_tls_id(tls_id); returns the id of mbedtls ssl get ecp group id from tls.
+mbedtls_ssl_get_extension_id(extension_type); returns the id of mbedtls ssl get extension.
+mbedtls_ssl_get_extension_mask(extension_type); gets mbedtls ssl extension mask.
+mbedtls_ssl_get_extension_name(extension_type); returns the name of mbedtls ssl get extension.
+mbedtls_ssl_get_handshake_transcript(ssl, md, dst, dst_len, olen); gets mbedtls ssl handshake transcript.
+mbedtls_ssl_get_hs_sni(ssl, name_len); gets mbedtls ssl hs sni.
+mbedtls_ssl_get_input_max_frag_len(ssl); gets mbedtls ssl input max frag len.
+mbedtls_ssl_get_key_exchange_md_tls1_2(ssl, hash, hashlen, data, data_len, md_alg); gets mbedtls ssl key exchange md tls1.
+mbedtls_ssl_get_max_in_record_payload(ssl); gets mbedtls ssl max in record payload.
+mbedtls_ssl_get_max_out_record_payload(ssl); gets mbedtls ssl max out record payload.
+mbedtls_ssl_get_mode_from_ciphersuite(encrypt_then_mac, suite); gets mbedtls ssl mode from ciphersuite.
+mbedtls_ssl_get_mode_from_transform(transform); gets mbedtls ssl mode from transform.
+mbedtls_ssl_get_output_max_frag_len(ssl); gets mbedtls ssl output max frag len.
+mbedtls_ssl_get_output_record_size_limit(ssl); gets mbedtls ssl output record size limit.
+mbedtls_ssl_get_own_cid(ssl, enabled, own_cid, own_cid_len); gets mbedtls ssl own cid.
+mbedtls_ssl_get_peer_cert(ssl); gets mbedtls ssl peer cert.
+mbedtls_ssl_get_peer_cid(ssl, enabled, peer_cid, peer_cid_len); gets mbedtls ssl peer cid.
+mbedtls_ssl_get_psa_curve_info_from_tls_id(tls_id, type, bits); returns the id of mbedtls ssl get psa curve info from tls.
+mbedtls_ssl_get_record_expansion(ssl); gets mbedtls ssl record expansion.
+mbedtls_ssl_get_session(ssl, dst); gets mbedtls ssl session.
+mbedtls_ssl_get_tls_id_from_ecp_group_id(grp_id); returns the id of mbedtls ssl get tls id from ecp group.
+mbedtls_ssl_get_verify_result(ssl); gets mbedtls ssl verify result.
+mbedtls_ssl_get_version(ssl); gets mbedtls ssl version.
+mbedtls_ssl_handle_message_type(ssl); handles mbedtls ssl message type.
+mbedtls_ssl_handle_pending_alert(ssl); handles mbedtls ssl pending alert.
+mbedtls_ssl_handshake(ssl); handles the ssl handshake operation in Mbed TLS.
+mbedtls_ssl_handshake_client_step(ssl); handles the ssl handshake client step operation in Mbed TLS.
+mbedtls_ssl_handshake_free(ssl); frees mbedtls ssl handshake.
+mbedtls_ssl_handshake_server_step(ssl); handles the ssl handshake server step operation in Mbed TLS.
+mbedtls_ssl_handshake_step(ssl); handles the ssl handshake step operation in Mbed TLS.
+mbedtls_ssl_handshake_wrapup(ssl); handles the ssl handshake wrapup operation in Mbed TLS.
+mbedtls_ssl_handshake_wrapup_free_hs_transform(ssl); frees mbedtls ssl handshake wrapup hs transform.
+mbedtls_ssl_hash_from_md_alg(md); hashes mbedtls ssl from md alg.
+mbedtls_ssl_init(ssl); initializes mbedtls ssl.
+mbedtls_ssl_key_export_type_str(in); exports mbedtls ssl key type str.
+mbedtls_ssl_list_ciphersuites(); handles the ssl list ciphersuites operation in Mbed TLS.
+mbedtls_ssl_md_alg_from_hash(hash); hashes mbedtls ssl md alg from.
+mbedtls_ssl_named_group_to_str(in); handles the ssl named group to str operation in Mbed TLS.
+mbedtls_ssl_optimize_checksum(ssl, ciphersuite_info); handles the ssl optimize checksum operation in Mbed TLS.
+mbedtls_ssl_parse_alpn_ext(ssl, buf, end); parses mbedtls ssl alpn ext.
+mbedtls_ssl_parse_certificate(ssl); parses mbedtls ssl certificate.
+mbedtls_ssl_parse_change_cipher_spec(ssl); parses mbedtls ssl change cipher spec.
+mbedtls_ssl_parse_finished(ssl); parses mbedtls ssl finished.
+mbedtls_ssl_parse_server_name_ext(ssl, buf, end); parses mbedtls ssl server name ext.
+mbedtls_ssl_parse_sig_alg_ext(ssl, buf, end); parses mbedtls ssl sig alg ext.
+mbedtls_ssl_pend_fatal_alert(ssl, alert_type, alert_reason); handles the ssl pend fatal alert operation in Mbed TLS.
+mbedtls_ssl_pk_alg_from_sig(sig); handles the ssl pk alg from sig operation in Mbed TLS.
+mbedtls_ssl_prepare_handshake_record(ssl); handles the ssl prepare handshake record operation in Mbed TLS.
+mbedtls_ssl_print_extension(ssl, level, file, line, hs_msg_type, extension_type, extra_msg0, extra_msg1); prints mbedtls ssl extension.
+mbedtls_ssl_print_extensions(ssl, level, file, line, hs_msg_type, extensions_mask, extra); prints mbedtls ssl extensions.
+mbedtls_ssl_print_ticket_flags(ssl, level, file, line, flags); prints mbedtls ssl ticket flags.
+mbedtls_ssl_protocol_version_str(in); returns the version of mbedtls ssl protocol str.
+mbedtls_ssl_read(ssl, buf, len); reads mbedtls ssl.
+mbedtls_ssl_read_early_data(ssl, buf, len); reads mbedtls ssl early data.
+mbedtls_ssl_read_record(ssl, update_hs_digest); reads mbedtls ssl record.
+mbedtls_ssl_read_version(version, transport); reads mbedtls ssl version.
+mbedtls_ssl_recv_flight_completed(ssl); receives mbedtls ssl flight completed.
+mbedtls_ssl_resend(ssl); handles the ssl resend operation in Mbed TLS.
+mbedtls_ssl_reset_checksum(ssl); resets mbedtls ssl checksum.
+mbedtls_ssl_reset_chk_buf_ptr_fail_args(); resets mbedtls ssl chk buf ptr fail args.
+mbedtls_ssl_reset_in_out_pointers(ssl); resets mbedtls ssl in out pointers.
+mbedtls_ssl_reset_transcript_for_hrr(ssl); resets mbedtls ssl transcript for hrr.
+mbedtls_ssl_send_alert_message(ssl, level, message); sends mbedtls ssl alert message.
+mbedtls_ssl_send_fatal_handshake_failure(ssl); sends mbedtls ssl fatal handshake failure.
+mbedtls_ssl_send_flight_completed(ssl); sends mbedtls ssl flight completed.
+mbedtls_ssl_session_copy(dst, src); copies mbedtls ssl session.
+mbedtls_ssl_session_free(session); frees mbedtls ssl session.
+mbedtls_ssl_session_init(session); initializes mbedtls ssl session.
+mbedtls_ssl_session_load(session, buf, len); loads mbedtls ssl session.
+mbedtls_ssl_session_reset(ssl); resets mbedtls ssl session.
+mbedtls_ssl_session_reset_int(ssl, partial); resets mbedtls ssl session int.
+mbedtls_ssl_session_reset_msg_layer(ssl, partial); resets mbedtls ssl session msg layer.
+mbedtls_ssl_session_save(session, buf, buf_len, olen); saves mbedtls ssl session.
+mbedtls_ssl_session_set_hostname(session, hostname); sets mbedtls ssl session hostname.
+mbedtls_ssl_session_set_ticket_alpn(session, alpn); sets mbedtls ssl session ticket alpn.
+mbedtls_ssl_set_async_operation_data(ssl, ctx); sets mbedtls ssl async operation data.
+mbedtls_ssl_set_bio(ssl, p_bio, f_send, f_recv, f_recv_timeout); sets mbedtls ssl bio.
+mbedtls_ssl_set_calc_verify_md(ssl, md); sets mbedtls ssl calc verify md.
+mbedtls_ssl_set_chk_buf_ptr_fail_args(cur, end, need); sets mbedtls ssl chk buf ptr fail args.
+mbedtls_ssl_set_cid(ssl, enable, own_cid, own_cid_len); extension in the next handshake.
+mbedtls_ssl_set_client_transport_id(ssl, info, ilen); returns the id of mbedtls ssl set client transport.
+mbedtls_ssl_set_datagram_packing(ssl, allow_packing); sets mbedtls ssl datagram packing.
+mbedtls_ssl_set_export_keys_cb(ssl, f_export_keys, p_export_keys); sets mbedtls ssl export keys cb.
+mbedtls_ssl_set_hostname(ssl, hostname); sets mbedtls ssl hostname.
+mbedtls_ssl_set_hs_authmode(ssl, authmode); sets mbedtls ssl hs authmode.
+mbedtls_ssl_set_hs_ca_chain(ssl, ca_chain, ca_crl); sets mbedtls ssl hs ca chain.
+mbedtls_ssl_set_hs_dn_hints(ssl, crt); sets mbedtls ssl hs dn hints.
+mbedtls_ssl_set_hs_ecjpake_password(ssl, pw, pw_len); sets mbedtls ssl hs ecjpake password.
+mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl, pwd); sets mbedtls ssl hs ecjpake password opaque.
+mbedtls_ssl_set_hs_own_cert(ssl, own_cert, pk_key); sets mbedtls ssl hs own cert.
+mbedtls_ssl_set_hs_psk(ssl, psk, psk_len); sets mbedtls ssl hs psk.
+mbedtls_ssl_set_hs_psk_opaque(ssl, psk); sets mbedtls ssl hs psk opaque.
+mbedtls_ssl_set_inbound_transform(ssl, transform); sets mbedtls ssl inbound transform.
+mbedtls_ssl_set_mtu(ssl, mtu); sets mbedtls ssl mtu.
+mbedtls_ssl_set_outbound_transform(ssl, transform); sets mbedtls ssl outbound transform.
+mbedtls_ssl_set_session(ssl, session); sets mbedtls ssl session.
+mbedtls_ssl_set_timer(ssl, millisecs); sets mbedtls ssl timer.
+mbedtls_ssl_set_timer_cb(ssl, p_timer, f_set_timer, f_get_timer); callbacks must follow.
+mbedtls_ssl_set_verify(ssl, f_vrfy, p_vrfy); sets mbedtls ssl verify.
+mbedtls_ssl_setup(ssl, conf); initializes mbedtls ssl.
+mbedtls_ssl_sig_alg_to_str(in); handles the ssl sig alg to str operation in Mbed TLS.
+mbedtls_ssl_sig_from_pk(pk); handles the ssl sig from pk operation in Mbed TLS.
+mbedtls_ssl_sig_from_pk_alg(type); handles the ssl sig from pk alg operation in Mbed TLS.
+mbedtls_ssl_start_handshake_msg(ssl, hs_type, buf, buf_len); starts mbedtls ssl handshake msg.
+mbedtls_ssl_states_str(in); handles the ssl states str operation in Mbed TLS.
+mbedtls_ssl_ticket_free(ctx); frees mbedtls ssl ticket.
+mbedtls_ssl_ticket_init(ctx); initializes mbedtls ssl ticket.
+mbedtls_ssl_ticket_parse(p_ticket, session, buf, len); parses mbedtls ssl ticket.
+mbedtls_ssl_ticket_rotate(ctx, name, nlength, k, klength, lifetime); handles the ssl ticket rotate operation in Mbed TLS.
+mbedtls_ssl_ticket_setup(ctx, f_rng, p_rng, cipher, lifetime); initializes mbedtls ssl ticket.
+mbedtls_ssl_ticket_write(p_ticket, session, start, end, tlen, ticket_lifetime); writes mbedtls ssl ticket.
+mbedtls_ssl_tls12_get_preferred_hash_for_sig_alg(ssl, sig_alg); gets mbedtls ssl tls12 preferred hash for sig alg.
+mbedtls_ssl_tls12_write_client_hello_exts(ssl, buf, end, uses_ec, out_len); writes mbedtls ssl tls12 client hello exts.
+mbedtls_ssl_tls13_calculate_verify_data(ssl, dst, dst_len, actual_len, from); calculates mbedtls ssl tls13 verify data.
+mbedtls_ssl_tls13_check_early_data_len(ssl, early_data_len); checks mbedtls ssl tls13 early data len.
+mbedtls_ssl_tls13_check_received_extension(ssl, hs_msg_type, received_extension_type, hs_msg_allowed_extensions_mask); checks mbedtls ssl tls13 received extension.
+mbedtls_ssl_tls13_check_sig_alg_cert_key_match(sig_alg, key); checks mbedtls ssl tls13 sig alg cert key match.
+mbedtls_ssl_tls13_compute_application_transform(ssl); computes mbedtls ssl tls13 application transform.
+mbedtls_ssl_tls13_compute_early_transform(ssl); computes mbedtls ssl tls13 early transform.
+mbedtls_ssl_tls13_compute_handshake_transform(ssl); computes mbedtls ssl tls13 handshake transform.
+mbedtls_ssl_tls13_compute_resumption_master_secret(ssl); computes mbedtls ssl tls13 resumption master secret.
+mbedtls_ssl_tls13_create_psk_binder(ssl, hash_alg, psk, psk_len, psk_type, transcript, result); creates mbedtls ssl tls13 psk binder.
+mbedtls_ssl_tls13_crypto_init(ssl); call this function before doing any cryptography in a TLS 1.3 handshake.
+mbedtls_ssl_tls13_derive_application_secrets(hash_alg, application_secret, transcript, transcript_len, derived); derives mbedtls ssl tls13 application secrets.
+mbedtls_ssl_tls13_derive_early_secrets(hash_alg, early_secret, transcript, transcript_len, derived); derives mbedtls ssl tls13 early secrets.
+mbedtls_ssl_tls13_derive_handshake_secrets(hash_alg, handshake_secret, transcript, transcript_len, derived); derives mbedtls ssl tls13 handshake secrets.
+mbedtls_ssl_tls13_derive_resumption_master_secret(hash_alg, application_secret, transcript, transcript_len, derived); derives mbedtls ssl tls13 resumption master secret.
+mbedtls_ssl_tls13_derive_secret(hash_alg, secret, secret_len, label, label_len, ctx, ctx_len, ctx_hashed, dstbuf, dstbuf_len); derives mbedtls ssl tls13 secret.
+mbedtls_ssl_tls13_evolve_secret(hash_alg, secret_old, input, input_len, secret_new); handles the ssl tls13 evolve secret operation in Mbed TLS.
+mbedtls_ssl_tls13_export_handshake_psk(ssl, psk, psk_len); exports mbedtls ssl tls13 handshake psk.
+mbedtls_ssl_tls13_fetch_handshake_msg(ssl, hs_type, buf, buf_len); fetches mbedtls ssl tls13 handshake msg.
+mbedtls_ssl_tls13_finalize_client_hello(ssl); handles the ssl tls13 finalize client hello operation in Mbed TLS.
+mbedtls_ssl_tls13_generate_and_write_xxdh_key_exchange(ssl, named_group, buf, end, out_len); generates mbedtls ssl tls13 and write xxdh key exchange.
+mbedtls_ssl_tls13_handshake_client_step(ssl); handles the ssl tls13 handshake client step operation in Mbed TLS.
+mbedtls_ssl_tls13_handshake_server_step(ssl); handles the ssl tls13 handshake server step operation in Mbed TLS.
+mbedtls_ssl_tls13_handshake_wrapup(ssl); handles the ssl tls13 handshake wrapup operation in Mbed TLS.
+mbedtls_ssl_tls13_hkdf_expand_label(hash_alg, secret, secret_len, label, label_len, ctx, ctx_len, buf, buf_len); handles the ssl tls13 hkdf expand label operation in Mbed TLS.
+mbedtls_ssl_tls13_is_supported_versions_ext_present_in_exts(ssl, buf, end, supported_versions_data, supported_versions_data_end); checks whether mbedtls ssl tls13 supported versions ext present in exts.
+mbedtls_ssl_tls13_key_schedule_stage_early(ssl); schedules mbedtls ssl tls13 key stage early.
+mbedtls_ssl_tls13_make_traffic_keys(hash_alg, client_secret, server_secret, secret_len, key_len, iv_len, keys); handles the ssl tls13 make traffic keys operation in Mbed TLS.
+mbedtls_ssl_tls13_parse_certificate(ssl, buf, end); parses mbedtls ssl tls13 certificate.
+mbedtls_ssl_tls13_parse_record_size_limit_ext(ssl, buf, end); parses mbedtls ssl tls13 record size limit ext.
+mbedtls_ssl_tls13_populate_transform(transform, endpoint, ciphersuite, traffic_keys, ssl); handles the ssl tls13 populate transform operation in Mbed TLS.
+mbedtls_ssl_tls13_process_certificate(ssl); processes mbedtls ssl tls13 certificate.
+mbedtls_ssl_tls13_process_certificate_verify(ssl); processes mbedtls ssl tls13 certificate verify.
+mbedtls_ssl_tls13_process_finished_message(ssl); processes mbedtls ssl tls13 finished message.
+mbedtls_ssl_tls13_read_public_xxdhe_share(ssl, buf, buf_len); reads mbedtls ssl tls13 public xxdhe share.
+mbedtls_ssl_tls13_write_binders_of_pre_shared_key_ext(ssl, buf, end); writes mbedtls ssl tls13 binders of pre shared key ext.
+mbedtls_ssl_tls13_write_certificate(ssl); writes mbedtls ssl tls13 certificate.
+mbedtls_ssl_tls13_write_certificate_verify(ssl); writes mbedtls ssl tls13 certificate verify.
+mbedtls_ssl_tls13_write_change_cipher_spec(ssl); writes mbedtls ssl tls13 change cipher spec.
+mbedtls_ssl_tls13_write_client_hello_exts(ssl, buf, end, out_len); writes mbedtls ssl tls13 client hello exts.
+mbedtls_ssl_tls13_write_early_data_ext(ssl, in_new_session_ticket, buf, end, out_len); writes mbedtls ssl tls13 early data ext.
+mbedtls_ssl_tls13_write_finished_message(ssl); writes mbedtls ssl tls13 finished message.
+mbedtls_ssl_tls13_write_identities_of_pre_shared_key_ext(ssl, buf, end, out_len, binders_len); writes mbedtls ssl tls13 identities of pre shared key ext.
+mbedtls_ssl_tls13_write_record_size_limit_ext(ssl, buf, end, out_len); writes mbedtls ssl tls13 record size limit ext.
+mbedtls_ssl_tls_prf(prf, secret, slen, label, random, rlen, dstbuf, dlen); handles the ssl tls prf operation in Mbed TLS.
+mbedtls_ssl_transform_free(transform); frees mbedtls ssl transform.
+mbedtls_ssl_transform_init(transform); initializes mbedtls ssl transform.
+mbedtls_ssl_update_handshake_status(ssl); returns the status of mbedtls ssl update handshake.
+mbedtls_ssl_update_in_pointers(ssl); updates mbedtls ssl in pointers.
+mbedtls_ssl_update_out_pointers(ssl, transform); updates mbedtls ssl out pointers.
+mbedtls_ssl_validate_ciphersuite(ssl, suite_info, min_tls_version, max_tls_version); handles the ssl validate ciphersuite operation in Mbed TLS.
+mbedtls_ssl_verify_certificate(ssl, authmode, chain, ciphersuite_info, rs_ctx); verifies mbedtls ssl certificate.
+mbedtls_ssl_write(ssl, buf, len); writes mbedtls ssl.
+mbedtls_ssl_write_alpn_ext(ssl, buf, end, out_len); writes mbedtls ssl alpn ext.
+mbedtls_ssl_write_certificate(ssl); writes mbedtls ssl certificate.
+mbedtls_ssl_write_change_cipher_spec(ssl); writes mbedtls ssl change cipher spec.
+mbedtls_ssl_write_client_hello(ssl); tLS 1.2 and 1.3 client-side functions Copyright The Mbed TLS Contributors SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later
+mbedtls_ssl_write_early_data(ssl, buf, len); writes mbedtls ssl early data.
+mbedtls_ssl_write_finished(ssl); writes mbedtls ssl finished.
+mbedtls_ssl_write_handshake_msg_ext(ssl, update_checksum, force_flush); writes mbedtls ssl handshake msg ext.
+mbedtls_ssl_write_record(ssl, force_flush); writes mbedtls ssl record.
+mbedtls_ssl_write_sig_alg_ext(ssl, buf, end, out_len); writes mbedtls ssl sig alg ext.
+mbedtls_ssl_write_version(version, transport, tls_version); writes mbedtls ssl version.
+mbedtls_strerror(ret, buf, buflen); converts an error code to text for mbedtls.
+mbedtls_tls_prf_types_str(in); handles the tls prf types str operation in Mbed TLS.
+mbedtls_to_psa_error(ret); returns the error of mbedtls to psa.
+mbedtls_version_check_feature(feature); returns the version of mbedtls check feature.
+mbedtls_version_get_number(); returns the version of mbedtls get number.
+mbedtls_version_get_string(string); returns the version of mbedtls get string.
+mbedtls_version_get_string_full(string); returns the version of mbedtls get string full.
+mbedtls_x509_crl_free(crl); frees mbedtls x509 crl.
+mbedtls_x509_crl_info(buf, size, prefix, crl); handles the x509 crl info operation in Mbed TLS.
+mbedtls_x509_crl_init(crl); initializes mbedtls x509 crl.
+mbedtls_x509_crl_parse(chain, buf, buflen); parses mbedtls x509 crl.
+mbedtls_x509_crl_parse_der(chain, buf, buflen); parses mbedtls x509 crl der.
+mbedtls_x509_crt_check_extended_key_usage(crt, usage_oid, usage_len); checks mbedtls x509 crt extended key usage.
+mbedtls_x509_crt_check_key_usage(crt, usage); checks mbedtls x509 crt key usage.
+mbedtls_x509_crt_free(crt); frees mbedtls x509 crt.
+mbedtls_x509_crt_get_ca_istrue(crt); gets mbedtls x509 crt ca istrue.
+mbedtls_x509_crt_info(buf, size, prefix, crt); handles the x509 crt info operation in Mbed TLS.
+mbedtls_x509_crt_init(crt); initializes mbedtls x509 crt.
+mbedtls_x509_crt_is_revoked(crt, crl); checks whether mbedtls x509 crt revoked.
+mbedtls_x509_crt_parse(chain, buf, buflen); parses mbedtls x509 crt.
+mbedtls_x509_crt_parse_cn_inet_pton(cn, dst); parses mbedtls x509 crt cn inet pton.
+mbedtls_x509_crt_parse_der(chain, buf, buflen); parses mbedtls x509 crt der.
+mbedtls_x509_crt_parse_der_nocopy(chain, buf, buflen); parses mbedtls x509 crt der nocopy.
+mbedtls_x509_crt_parse_der_with_ext_cb(chain, buf, buflen, make_copy, cb, p_ctx); parses mbedtls x509 crt der with ext cb.
+mbedtls_x509_crt_restart_free(ctx); frees mbedtls x509 crt restart.
+mbedtls_x509_crt_restart_init(ctx); initializes mbedtls x509 crt restart.
+mbedtls_x509_crt_verify(crt, trust_ca, ca_crl, cn, flags, f_vrfy, p_vrfy); verifies mbedtls x509 crt.
+mbedtls_x509_crt_verify_info(buf, size, prefix, flags); verifies mbedtls x509 crt info.
+mbedtls_x509_crt_verify_restartable(crt, trust_ca, ca_crl, profile, cn, flags, f_vrfy, p_vrfy, rs_ctx); verifies mbedtls x509 crt restartable.
+mbedtls_x509_crt_verify_with_ca_cb(crt, f_ca_cb, p_ca_cb, profile, cn, flags, f_vrfy, p_vrfy); verifies mbedtls x509 crt with ca cb.
+mbedtls_x509_crt_verify_with_profile(crt, trust_ca, ca_crl, profile, cn, flags, f_vrfy, p_vrfy); verifies mbedtls x509 crt with profile.
+mbedtls_x509_csr_free(csr); frees mbedtls x509 csr.
+mbedtls_x509_csr_info(buf, size, prefix, csr); handles the x509 csr info operation in Mbed TLS.
+mbedtls_x509_csr_init(csr); initializes mbedtls x509 csr.
+mbedtls_x509_csr_parse(csr, buf, buflen); parses mbedtls x509 csr.
+mbedtls_x509_csr_parse_der(csr, buf, buflen); parses mbedtls x509 csr der.
+mbedtls_x509_csr_parse_der_with_ext_cb(csr, buf, buflen, cb, p_ctx); parses mbedtls x509 csr der with ext cb.
+mbedtls_x509_dn_gets(buf, size, dn); handles the x509 dn gets operation in Mbed TLS.
+mbedtls_x509_free_subject_alt_name(san); returns the name of mbedtls x509 free subject alt.
+mbedtls_x509_get_alg(p, end, alg, params); gets mbedtls x509 alg.
+mbedtls_x509_get_alg_null(p, end, alg); gets mbedtls x509 alg null.
+mbedtls_x509_get_ext(p, end, ext, tag); gets mbedtls x509 ext.
+mbedtls_x509_get_key_usage(p, end, key_usage); gets mbedtls x509 key usage.
+mbedtls_x509_get_name(p, end, cur); returns the name of mbedtls x509 get.
+mbedtls_x509_get_ns_cert_type(p, end, ns_cert_type); gets mbedtls x509 ns cert type.
+mbedtls_x509_get_rsassa_pss_params(params, md_alg, mgf_md, salt_len); gets mbedtls x509 rsassa pss params.
+mbedtls_x509_get_serial(p, end, serial); gets mbedtls x509 serial.
+mbedtls_x509_get_sig(p, end, sig); gets mbedtls x509 sig.
+mbedtls_x509_get_sig_alg(sig_oid, sig_params, md_alg, pk_alg, sig_opts); gets mbedtls x509 sig alg.
+mbedtls_x509_get_subject_alt_name(p, end, subject_alt_name); returns the name of mbedtls x509 get subject alt.
+mbedtls_x509_get_subject_alt_name_ext(p, end, subject_alt_name); gets mbedtls x509 subject alt name ext.
+mbedtls_x509_get_time(p, end, tm); gets mbedtls x509 time.
+mbedtls_x509_info_cert_type(buf, size, ns_cert_type); handles the x509 info cert type operation in Mbed TLS.
+mbedtls_x509_info_key_usage(buf, size, key_usage); handles the x509 info key usage operation in Mbed TLS.
+mbedtls_x509_info_subject_alt_name(buf, size, subject_alt_name, prefix); returns the name of mbedtls x509 info subject alt.
+mbedtls_x509_key_size_helper(buf, buf_size, name); handles the x509 key size helper operation in Mbed TLS.
+mbedtls_x509_parse_subject_alt_name(san_buf, san); returns the name of mbedtls x509 parse subject alt.
+mbedtls_x509_serial_gets(buf, size, serial); handles the x509 serial gets operation in Mbed TLS.
+mbedtls_x509_set_extension(head, oid, oid_len, critical, val, val_len); sets mbedtls x509 extension.
+mbedtls_x509_sig_alg_gets(buf, size, sig_oid, pk_alg, md_alg, sig_opts); handles the x509 sig alg gets operation in Mbed TLS.
+mbedtls_x509_string_to_names(head, name); handles the x509 string to names operation in Mbed TLS.
+mbedtls_x509_time_cmp(t1, t2); gets the time for mbedtls x509 cmp.
+mbedtls_x509_time_is_future(from); gets the time for mbedtls x509 is future.
+mbedtls_x509_time_is_past(to); gets the time for mbedtls x509 is past.
+mbedtls_x509_write_extensions(p, start, first); writes mbedtls x509 extensions.
+mbedtls_x509_write_names(p, start, first); writes mbedtls x509 names.
+mbedtls_x509_write_set_san_common(extensions, san_list); writes mbedtls x509 set san common.
+mbedtls_x509_write_sig(p, start, oid, oid_len, sig, size, pk_alg); writes mbedtls x509 sig.
+mbedtls_x509write_crt_der(ctx, buf, size, f_rng, p_rng); handles the x509write crt der operation in Mbed TLS.
+mbedtls_x509write_crt_free(ctx); frees mbedtls x509write crt.
+mbedtls_x509write_crt_init(ctx); initializes mbedtls x509write crt.
+mbedtls_x509write_crt_pem(crt, buf, size, f_rng, p_rng); handles the x509write crt pem operation in Mbed TLS.
+mbedtls_x509write_crt_set_authority_key_identifier(ctx); sets mbedtls x509write crt authority key identifier.
+mbedtls_x509write_crt_set_basic_constraints(ctx, is_ca, max_pathlen); sets mbedtls x509write crt basic constraints.
+mbedtls_x509write_crt_set_ext_key_usage(ctx, exts); sets mbedtls x509write crt ext key usage.
+mbedtls_x509write_crt_set_extension(ctx, oid, oid_len, critical, val, val_len); sets mbedtls x509write crt extension.
+mbedtls_x509write_crt_set_issuer_key(ctx, key); sets mbedtls x509write crt issuer key.
+mbedtls_x509write_crt_set_issuer_name(ctx, issuer_name); returns the name of mbedtls x509write crt set issuer.
+mbedtls_x509write_crt_set_key_usage(ctx, key_usage); sets mbedtls x509write crt key usage.
+mbedtls_x509write_crt_set_md_alg(ctx, md_alg); sets mbedtls x509write crt md alg.
+mbedtls_x509write_crt_set_ns_cert_type(ctx, ns_cert_type); sets mbedtls x509write crt ns cert type.
+mbedtls_x509write_crt_set_serial(ctx, serial); sets mbedtls x509write crt serial.
+mbedtls_x509write_crt_set_serial_raw(ctx, serial, serial_len); sets mbedtls x509write crt serial raw.
+mbedtls_x509write_crt_set_subject_alternative_name(ctx, san_list); returns the name of mbedtls x509write crt set subject alternative.
+mbedtls_x509write_crt_set_subject_key(ctx, key); sets mbedtls x509write crt subject key.
+mbedtls_x509write_crt_set_subject_key_identifier(ctx); sets mbedtls x509write crt subject key identifier.
+mbedtls_x509write_crt_set_subject_name(ctx, subject_name); returns the name of mbedtls x509write crt set subject.
+mbedtls_x509write_crt_set_validity(ctx, not_before, not_after); sets mbedtls x509write crt validity.
+mbedtls_x509write_crt_set_version(ctx, version); sets mbedtls x509write crt version.
+mbedtls_x509write_csr_der(ctx, buf, size, f_rng, p_rng); handles the x509write csr der operation in Mbed TLS.
+mbedtls_x509write_csr_free(ctx); frees mbedtls x509write csr.
+mbedtls_x509write_csr_init(ctx); initializes mbedtls x509write csr.
+mbedtls_x509write_csr_pem(ctx, buf, size, f_rng, p_rng); handles the x509write csr pem operation in Mbed TLS.
+mbedtls_x509write_csr_set_extension(ctx, oid, oid_len, critical, val, val_len); sets mbedtls x509write csr extension.
+mbedtls_x509write_csr_set_key(ctx, key); sets mbedtls x509write csr key.
+mbedtls_x509write_csr_set_key_usage(ctx, key_usage); sets mbedtls x509write csr key usage.
+mbedtls_x509write_csr_set_md_alg(ctx, md_alg); sets mbedtls x509write csr md alg.
+mbedtls_x509write_csr_set_ns_cert_type(ctx, ns_cert_type); sets mbedtls x509write csr ns cert type.
+mbedtls_x509write_csr_set_subject_alternative_name(ctx, san_list); returns the name of mbedtls x509write csr set subject alternative.
+mbedtls_x509write_csr_set_subject_name(ctx, subject_name); returns the name of mbedtls x509write csr set subject.
+mbedtls_zeroize_and_free(buf, len); frees mbedtls zeroize and.
+memcmp(a, b, n); performs the memcmp operation.
+memcpy(dest, src, num); performs the memcpy operation.
+memmove(dst, src, n); performs the memmove operation.
+memset(ptr, value, num); performs the memset operation.
+mouse_get_buttons(); gets mouse buttons.
+mouse_get_position(out_x, out_y); gets mouse position.
+mouse_get_wheel_delta(); gets mouse wheel delta.
+mouse_hitbox_check(x_min, y_min, x_max, y_max); checks mouse hitbox.
+mouse_set_position(x, y); sets mouse position.
+net_cmd_arp(); performs the net cmd arp operation.
+net_cmd_ipconfig(); performs the net cmd ipconfig operation.
+net_cmd_ping(text); performs the net cmd ping operation.
+net_init(); initializes net.
+net_mac(out); performs the net mac operation.
+net_print_info(); prints net info.
+net_proto_configured(); reports whether net proto is configured.
+net_proto_dhcp_configure(timeout_ms); performs the net proto dhcp configure operation.
+net_proto_dns_server(out); performs the net proto dns server operation.
+net_proto_gateway_ready(); reports whether net proto gateway is ready.
+net_proto_ip_send(dst_ip, proto, payload, payload_len); sends net proto ip.
+net_proto_our_ip(out); performs the net proto our ip operation.
+net_proto_poll(); polls net proto.
+net_proto_qemu_user_fallback(); performs the net proto qemu user fallback operation.
+net_proto_service_task(); performs the net proto service task operation.
+net_proto_set_tcp_hook(hook); sets net proto tcp hook.
+net_proto_set_udp_hook(hook); sets net proto udp hook.
+net_ready(); reports whether net is ready.
+net_receive(out, max); receives net.
+net_send(frame, length); sends net.
+neutra_config_get_bool(key, value_out); gets neutra config bool.
+neutra_config_get_string(key, output, output_size); gets neutra config string.
+neutra_config_parse(text, length); parses neutra config.
+neutra_display_get_mode(); gets neutra display mode.
+neutra_display_init(); initializes neutra display.
+neutra_display_present(); presents neutra display.
+neutra_display_set_mode(mode); sets neutra display mode.
+neutra_elf64_apply_dynamic_relocations(image, image_size, library, library_size, mapper); applies neutra elf64 dynamic relocations.
+neutra_elf64_apply_dynamic_relocations_set(image, image_size, libraries, library_count, mapper); applies neutra elf64 dynamic relocations set.
+neutra_elf64_load(data, size, mapper, entry_out); loads neutra elf64.
+neutra_elf64_needed_library_mask(image, image_size, library_names, library_count, mask_out); performs the neutra elf64 needed library mask operation.
+neutra_elf64_validate(data, size); performs the neutra elf64 validate operation.
+neutra_elf_mapper_init(mapper, ops); initializes neutra elf mapper.
+neutra_elf_ring3_mapper(mapper); performs the neutra elf ring3 mapper operation.
+neutra_file_category_from_name(name); returns the name of neutra file category from.
+neutra_file_category_name(category); returns the name of neutra file category.
+neutra_file_detect(data, size, name); detects neutra file.
+neutra_file_may_execute(category, legacy_enabled); executes neutra file may.
+neutra_file_warning(category); performs the neutra file warning operation.
+neutra_hal_capabilities(); performs the neutra hal capabilities operation.
+neutra_hal_init(); initializes neutra hal.
+neutra_hal_memory_bytes(); performs the neutra hal memory bytes operation.
+neutra_hal_set_display_mode(mode); sets neutra hal display mode.
+neutra_input_init(); initializes neutra input.
+neutra_input_mouse_state(state_out); performs the neutra input mouse state operation.
+neutra_input_poll_key(key_out); polls neutra input key.
+neutra_ipc_receive(source_pid, data, capacity, received_size); receives neutra ipc.
+neutra_ipc_remove_pid(pid); removes neutra ipc pid.
+neutra_ipc_send(target_pid, data, size); sends neutra ipc.
+neutra_ipc_wait(); waits for neutra ipc.
+neutra_package_init(); initializes neutra package.
+neutra_package_install(package_path); performs the neutra package install operation.
+neutra_package_list(); performs the neutra package list operation.
+neutra_package_remove(package_name); removes neutra package.
+neutra_pe_validate(data, size); performs the neutra pe validate operation.
+neutra_process_create(entry, pid_out); processes neutra create.
+neutra_process_find(pid); processes neutra find.
+neutra_process_init(); processes neutra init.
+neutra_process_terminate(pid, exit_code); processes neutra terminate.
+neutra_ps2_keyboard_init(); initializes neutra ps2 keyboard.
+neutra_ps2_keyboard_read(key_out); reads neutra ps2 keyboard.
+neutra_ps2_mouse_init(); initializes neutra ps2 mouse.
+neutra_ps2_mouse_read(dx, dy, buttons); reads neutra ps2 mouse.
+neutra_syscall_dispatch(number, arg0, arg1, arg2, arg3, arg4, arg5); dispatches neutra syscall.
+neutra_syscall_init(); initializes neutra syscall.
+neutra_syscall_user_context_reset(); resets neutra syscall user context.
+neutra_tga_decode(data, size, image_out); decodes neutra tga.
+neutra_tga_release(image); releases neutra tga.
+neutra_timer_init(); initializes neutra timer.
+neutra_timer_milliseconds(); performs the neutra timer milliseconds operation.
+neutra_timer_sleep(milliseconds); performs the neutra timer sleep operation.
+neutra_timer_ticks(); performs the neutra timer ticks operation.
+neutra_vfs_close(node); closes neutra vfs.
+neutra_vfs_create(path, node_out); creates neutra vfs.
+neutra_vfs_init(); initializes neutra vfs.
+neutra_vfs_mkdir(path); creates a directory for neutra vfs.
+neutra_vfs_mount_root(filesystem_name, context); mounts neutra vfs root.
+neutra_vfs_open(path, node_out); opens neutra vfs.
+neutra_vfs_read(node, offset, buffer, length, bytes_read); reads neutra vfs.
+neutra_vfs_readdir(path, entries, capacity, entries_read); performs the neutra vfs readdir operation.
+neutra_vfs_remove(path); removes neutra vfs.
+neutra_vfs_replace(node, buffer, length); performs the neutra vfs replace operation.
+neutra_vfs_write(node, offset, buffer, length, bytes_written); writes neutra vfs.
+ntrkrnl_get_abi_v2(requested_version); returns the ABI v2 function table when the requested version is supported.
+opendir(p); performs the opendir operation.
+outb(port, value); performs the outb operation.
+parse_multiboot_tags(mbt_addr); parses multiboot tags.
+pci_find(vendor, device, out); finds pci.
+pci_find_class(class_code, subclass, out); finds pci class.
+pci_read32(bus, dev, fn, offset); performs the pci read32 operation.
+pci_write32(bus, dev, fn, offset, value); performs the pci write32 operation.
+physical_memory_alloc_contiguous(page_count); allocates physical memory contiguous.
+physical_memory_alloc_page(); allocates physical memory page.
+physical_memory_alloc_page_dma32(); allocates physical memory page dma32.
+physical_memory_free_contiguous(first_page, page_count); frees physical memory contiguous.
+physical_memory_free_page(page); frees physical memory page.
+physical_memory_free_pages(); frees physical memory pages.
+physical_memory_init(multiboot_info_address); initializes physical memory.
+physical_memory_ready(); reports whether physical memory is ready.
+physical_memory_self_test(); tests physical memory self.
+physical_memory_total_pages(); performs the physical memory total pages operation.
+png_box_sample(rgb, iw, ih, w, h, px, py, out); performs the png box sample operation.
+png_decode(data, len, rgb, rgb_max, w_out, h_out); decodes png.
+pointer_dispatch(mouse_x, mouse_y, buttons); dispatches pointer.
+printf(fmt); performs the printf operation.
+program_autostart(); performs the program autostart operation.
+program_cde_syscall(request); performs the program cde syscall operation.
+program_elf_gui_finish_pid(pid); finishes program elf gui pid.
+program_elf_gui_syscall(raw_request); performs the program elf gui syscall operation.
+program_elf_task_is_active(name); checks whether program elf task active.
+program_execute_image(image, length, title); executes program image.
+program_get_args(); gets program args.
+program_input_poll(); polls program input.
+program_list_files(names, max); performs the program list files operation.
+program_run_elf_file(path, args, pid_out); runs program elf file.
+program_run_elf_file_notify(path, args, pid_out, on_finish); runs program elf file notify.
+program_run_file(path); runs program file.
+program_set_args(args); sets program args.
+program_task_cancel(scheduler_id); cancels program task.
+program_task_is_active(); checks whether program task active.
+program_task_matches(name); performs the program task matches operation.
+program_task_pause(paused); performs the program task pause operation.
+program_userland_desktop_active(); performs the program userland desktop active operation.
+program_userland_desktop_ready(); reports whether program userland desktop is ready.
+program_userland_taskbar_active(); performs the program userland taskbar active operation.
+program_userland_taskbar_ready(); reports whether program userland taskbar is ready.
+program_window_close(slot); closes program window.
+program_window_contains(x, y); performs the program window contains operation.
+program_window_is_borderless(slot); checks whether program window borderless.
+program_window_layer(slot); performs the program window layer operation.
+program_window_minimized(slot); performs the program window minimized operation.
+program_window_owner_pid(slot); performs the program window owner pid operation.
+program_window_title(slot); performs the program window title operation.
+program_window_toggle(slot); performs the program window toggle operation.
+program_window_used(slot); performs the program window used operation.
+program_windows_mouse(mouse_x, mouse_y, buttons); performs the program windows mouse operation.
+program_windows_paint(); performs the program windows paint operation.
+psa_aead_abort(operation); performs the psa aead abort operation.
+psa_aead_decrypt(key, alg, nonce_external, nonce_length, additional_data_external, additional_data_length, ciphertext_external, ciphertext_length, plaintext_external, plaintext_size, plaintext_length); decrypts psa aead.
+psa_aead_decrypt_setup(operation, key, alg); decrypts psa aead setup.
+psa_aead_encrypt(key, alg, nonce_external, nonce_length, additional_data_external, additional_data_length, plaintext_external, plaintext_length, ciphertext_external, ciphertext_size, ciphertext_length); encrypts psa aead.
+psa_aead_encrypt_setup(operation, key, alg); encrypts psa aead setup.
+psa_aead_finish(operation, ciphertext_external, ciphertext_size, ciphertext_length, tag_external, tag_size, tag_length); finishes psa aead.
+psa_aead_generate_nonce(operation, nonce_external, nonce_size, nonce_length); generates psa aead nonce.
+psa_aead_set_lengths(operation, ad_length, plaintext_length); sets psa aead lengths.
+psa_aead_set_nonce(operation, nonce_external, nonce_length); sets psa aead nonce.
+psa_aead_update(operation, input_external, input_length, output_external, output_size, output_length); updates psa aead.
+psa_aead_update_ad(operation, input_external, input_length); updates psa aead ad.
+psa_aead_verify(operation, plaintext_external, plaintext_size, plaintext_length, tag_external, tag_length); verifies psa aead.
+psa_allocate_buffer_to_slot(slot, buffer_length); performs the psa allocate buffer to slot operation.
+psa_asymmetric_decrypt(key, alg, input_external, input_length, salt_external, salt_length, output_external, output_size, output_length); decrypts psa asymmetric.
+psa_asymmetric_encrypt(key, alg, input_external, input_length, salt_external, salt_length, output_external, output_size, output_length); encrypts psa asymmetric.
+psa_can_do_cipher(key_type, cipher_alg); performs the psa can do cipher operation.
+psa_can_do_hash(hash_alg); hashes psa can do.
+psa_cipher_abort(operation); performs the psa cipher abort operation.
+psa_cipher_decrypt(key, alg, input_external, input_length, output_external, output_size, output_length); decrypts psa cipher.
+psa_cipher_decrypt_setup(operation, key, alg); decrypts psa cipher setup.
+psa_cipher_encrypt(key, alg, input_external, input_length, output_external, output_size, output_length); encrypts psa cipher.
+psa_cipher_encrypt_setup(operation, key, alg); encrypts psa cipher setup.
+psa_cipher_finish(operation, output_external, output_size, output_length); finishes psa cipher.
+psa_cipher_generate_iv(operation, iv_external, iv_size, iv_length); generates psa cipher iv.
+psa_cipher_set_iv(operation, iv_external, iv_length); sets psa cipher iv.
+psa_cipher_update(operation, input_external, input_length, output_external, output_size, output_length); updates psa cipher.
+psa_close_key(handle); closes psa key.
+psa_copy_key(source_key, specified_attributes, target_key); copies psa key.
+psa_copy_key_material_into_slot(slot, data, data_length); copies psa key material into slot.
+psa_crypto_copy_input(input, input_len, input_copy, input_copy_len); copies psa crypto input.
+psa_crypto_copy_output(output_copy, output_copy_len, output, output_len); copies psa crypto output.
+psa_crypto_driver_pake_get_cipher_suite(inputs, cipher_suite); gets psa crypto driver pake cipher suite.
+psa_crypto_driver_pake_get_password(inputs, buffer, buffer_size, buffer_length); gets psa crypto driver pake password.
+psa_crypto_driver_pake_get_password_len(inputs, password_len); gets psa crypto driver pake password len.
+psa_crypto_driver_pake_get_peer(inputs, peer_id, peer_id_size, peer_id_length); gets psa crypto driver pake peer.
+psa_crypto_driver_pake_get_peer_len(inputs, peer_len); gets psa crypto driver pake peer len.
+psa_crypto_driver_pake_get_user(inputs, user_id, user_id_size, user_id_len); gets psa crypto driver pake user.
+psa_crypto_driver_pake_get_user_len(inputs, user_len); gets psa crypto driver pake user len.
+psa_crypto_init(); initializes psa crypto.
+psa_crypto_local_input_alloc(input, input_len, local_input); allocates psa crypto local input.
+psa_crypto_local_input_free(local_input); frees psa crypto local input.
+psa_crypto_local_output_alloc(output, output_len, local_output); allocates psa crypto local output.
+psa_crypto_local_output_free(local_output); frees psa crypto local output.
+psa_custom_key_parameters_are_default(custom, custom_data_length); performs the psa custom key parameters are default operation.
+psa_destroy_key(key); performs the psa destroy key operation.
+psa_driver_wrapper_export_public_key(attributes, key_buffer, key_buffer_size, data, data_size, data_length); exports psa driver wrapper public key.
+psa_driver_wrapper_get_builtin_key(slot_number, attributes, key_buffer, key_buffer_size, key_buffer_length); gets psa driver wrapper builtin key.
+psa_driver_wrapper_get_key_buffer_size(attributes, key_buffer_size); returns the size of psa driver wrapper get key buffer.
+psa_export_key(key, data_external, data_size, data_length); exports psa key.
+psa_export_key_internal(attributes, key_buffer, key_buffer_size, data, data_size, data_length); exports psa key internal.
+psa_export_public_key(key, data_external, data_size, data_length); exports psa public key.
+psa_export_public_key_internal(attributes, key_buffer, key_buffer_size, data, data_size, data_length); exports psa public key internal.
+psa_free_key_slot(slice_idx, slot); frees psa key slot.
+psa_generate_key(attributes, key); generates psa key.
+psa_generate_key_custom(attributes, custom, custom_data, custom_data_length, key); generates psa key custom.
+psa_generate_key_ext(attributes, params, params_data_length, key); generates psa key ext.
+psa_generate_key_internal(attributes, custom, custom_data, custom_data_length, key_buffer, key_buffer_size, key_buffer_length); generates psa key internal.
+psa_generate_random(output_external, output_size); generates psa random.
+psa_generic_status_to_mbedtls(status); performs the psa generic status to operation.
+psa_get_and_lock_key_slot(key, p_slot); gets psa and lock key slot.
+psa_get_key_attributes(key, attributes); gets psa key attributes.
+psa_hash_abort(operation); hashes psa abort.
+psa_hash_clone(source_operation, target_operation); hashes psa clone.
+psa_hash_compare(alg, input_external, input_length, hash_external, hash_length); hashes psa compare.
+psa_hash_compute(alg, input_external, input_length, hash_external, hash_size, hash_length); hashes psa compute.
+psa_hash_finish(operation, hash_external, hash_size, hash_length); hashes psa finish.
+psa_hash_setup(operation, alg); hashes psa setup.
+psa_hash_update(operation, input_external, input_length); hashes psa update.
+psa_hash_verify(operation, hash_external, hash_length); hashes psa verify.
+psa_import_key(attributes, data_external, data_length, key); imports psa key.
+psa_import_key_into_slot(attributes, data, data_length, key_buffer, key_buffer_size, key_buffer_length, bits); imports psa key into slot.
+psa_initialize_key_slots(); initializes psa key slots.
+psa_interruptible_get_max_ops(); gets psa interruptible max ops.
+psa_interruptible_set_max_ops(max_ops); sets psa interruptible max ops.
+psa_is_valid_key_id(key, vendor_ok); returns the id of psa is valid key.
+psa_key_agreement_raw_builtin(attributes, key_buffer, key_buffer_size, alg, peer_key, peer_key_length, shared_secret, shared_secret_size, shared_secret_length); performs the psa key agreement raw builtin operation.
+psa_key_derivation_abort(operation); performs the psa key derivation abort operation.
+psa_key_derivation_get_capacity(operation, capacity); gets psa key derivation capacity.
+psa_key_derivation_input_bytes(operation, step, data_external, data_length); performs the psa key derivation input bytes operation.
+psa_key_derivation_input_integer(operation, step, value); performs the psa key derivation input integer operation.
+psa_key_derivation_input_key(operation, step, key); performs the psa key derivation input key operation.
+psa_key_derivation_key_agreement(operation, step, private_key, peer_key_external, peer_key_length); performs the psa key derivation key agreement operation.
+psa_key_derivation_output_bytes(operation, output_external, output_length); performs the psa key derivation output bytes operation.
+psa_key_derivation_output_key(attributes, operation, key); performs the psa key derivation output key operation.
+psa_key_derivation_output_key_custom(attributes, operation, custom, custom_data, custom_data_length, key); performs the psa key derivation output key custom operation.
+psa_key_derivation_output_key_ext(attributes, operation, params, params_data_length, key); performs the psa key derivation output key ext operation.
+psa_key_derivation_set_capacity(operation, capacity); sets psa key derivation capacity.
+psa_key_derivation_setup(operation, alg); initializes psa key derivation.
+psa_key_slot_volatile_slice_count(); returns the count of psa key slot volatile slice.
+psa_mac_abort(operation); performs the psa mac abort operation.
+psa_mac_compute(key, alg, input_external, input_length, mac_external, mac_size, mac_length); computes psa mac.
+psa_mac_key_can_do(algorithm, key_type); performs the psa mac key can do operation.
+psa_mac_sign_finish(operation, mac_external, mac_size, mac_length); signs psa mac finish.
+psa_mac_sign_setup(operation, key, alg); signs psa mac setup.
+psa_mac_update(operation, input_external, input_length); updates psa mac.
+psa_mac_verify(key, alg, input_external, input_length, mac_external, mac_length); verifies psa mac.
+psa_mac_verify_finish(operation, mac_external, mac_length); verifies psa mac finish.
+psa_mac_verify_setup(operation, key, alg); verifies psa mac setup.
+psa_open_key(key, handle); opens psa key.
+psa_pake_abort(operation); performs the psa pake abort operation.
+psa_pake_get_implicit_key(operation, output); gets psa pake implicit key.
+psa_pake_input(operation, step, input_external, input_length); performs the psa pake input operation.
+psa_pake_output(operation, step, output_external, output_size, output_length); performs the psa pake output operation.
+psa_pake_set_password_key(operation, password); sets psa pake password key.
+psa_pake_set_peer(operation, peer_id_external, peer_id_len); sets psa pake peer.
+psa_pake_set_role(operation, role); sets psa pake role.
+psa_pake_set_user(operation, user_id_external, user_id_len); sets psa pake user.
+psa_pake_setup(operation, cipher_suite); initializes psa pake.
+psa_pk_status_to_mbedtls(status); performs the psa pk status to operation.
+psa_purge_key(key); performs the psa purge key operation.
+psa_raw_key_agreement(alg, private_key, peer_key_external, peer_key_length, output_external, output_size, output_length); performs the psa raw key agreement operation.
+psa_remove_key_data_from_memory(slot); removes psa key data from memory.
+psa_reserve_free_key_slot(volatile_key_id, p_slot); frees psa reserve key slot.
+psa_reset_key_attributes(attributes); resets psa key attributes.
+psa_sign_hash(key, alg, hash_external, hash_length, signature_external, signature_size, signature_length); signs psa hash.
+psa_sign_hash_abort(operation); signs psa hash abort.
+psa_sign_hash_builtin(attributes, key_buffer, key_buffer_size, alg, hash, hash_length, signature, signature_size, signature_length); signs psa hash builtin.
+psa_sign_hash_complete(operation, signature_external, signature_size, signature_length); signs psa hash complete.
+psa_sign_hash_get_num_ops(operation); signs psa hash get num ops.
+psa_sign_hash_start(operation, key, alg, hash_external, hash_length); signs psa hash start.
+psa_sign_message(key, alg, input_external, input_length, signature_external, signature_size, signature_length); signs psa message.
+psa_sign_message_builtin(attributes, key_buffer, key_buffer_size, alg, input, input_length, signature, signature_size, signature_length); signs psa message builtin.
+psa_status_to_mbedtls(status, local_translations, local_errors_num, fallback_f); performs the psa status to operation.
+psa_unregister_read(slot); reads psa unregister.
+psa_unregister_read_under_mutex(slot); reads psa unregister under mutex.
+psa_validate_key_location(lifetime, p_drv); performs the psa validate key location operation.
+psa_validate_key_persistence(lifetime); performs the psa validate key persistence operation.
+psa_validate_unstructured_key_bit_size(type, bits); returns the size of psa validate unstructured key bit.
+psa_verify_hash(key, alg, hash_external, hash_length, signature_external, signature_length); verifies psa hash.
+psa_verify_hash_abort(operation); verifies psa hash abort.
+psa_verify_hash_builtin(attributes, key_buffer, key_buffer_size, alg, hash, hash_length, signature, signature_length); verifies psa hash builtin.
+psa_verify_hash_complete(operation); verifies psa hash complete.
+psa_verify_hash_get_num_ops(operation); verifies psa hash get num ops.
+psa_verify_hash_start(operation, key, alg, hash_external, hash_length, signature_external, signature_length); verifies psa hash start.
+psa_verify_message(key, alg, input_external, input_length, signature_external, signature_length); verifies psa message.
+psa_verify_message_builtin(attributes, key_buffer, key_buffer_size, alg, input, input_length, signature, signature_length); verifies psa message builtin.
+psa_wipe_all_key_slots(); performs the psa wipe all key slots operation.
+psa_wipe_key_slot(slot); performs the psa wipe key slot operation.
+putchar(c); performs the putchar operation.
+putpixel_rgb(x, y, color); performs the putpixel rgb operation.
+puts(s); performs the puts operation.
+rand(); performs the rand operation.
+read(a, b, c); reads the requested operation.
+readdir(d); performs the readdir operation.
+realloc(ptr, size); resizes an allocated memory block.
+recovery_console_activate(); performs the recovery console activate operation.
+recovery_repair_system_files(); performs the recovery repair system files operation.
+recovery_request_next_boot(); requests recovery next boot.
+recovery_ui_run(exception_mode, vector, error, instruction); runs recovery ui.
+recvfrom(a, b, c, d, e, f); performs the recvfrom operation.
+redraw_desk_region(x, y, width, height); performs the redraw desk region operation.
+remove(p); removes the requested operation.
+rename(a, b); performs the rename operation.
+ring3_address_space_activate(root); performs the ring3 address space activate operation.
+ring3_address_space_create(); creates ring3 address space.
+ring3_address_space_current(); performs the ring3 address space current operation.
+ring3_address_space_destroy(root); performs the ring3 address space destroy operation.
+ring3_address_space_switch(root); performs the ring3 address space switch operation.
+ring3_bind_task_context(context); binds ring3 task context.
+ring3_exception_dispatch(frame); dispatches ring3 exception.
+ring3_execute_cde(image, length, error, error_capacity); executes ring3 cde.
+ring3_has_smap(); checks whether ring3 smap.
+ring3_has_smep(); checks whether ring3 smep.
+ring3_initialize(); initializes ring3.
+ring3_install_timer_gate(); performs the ring3 install timer gate operation.
+ring3_is_ready(); reports whether ring3 is is ready.
+ring3_kernel_access_begin(); begins ring3 kernel access.
+ring3_kernel_access_end(); performs the ring3 kernel access end operation.
+ring3_kernel_address_space(); performs the ring3 kernel address space operation.
+ring3_prepare_kernel(); performs the ring3 prepare kernel operation.
+ring3_run_demo(); runs ring3 demo.
+ring3_run_last_fault(vector, error, ip); runs ring3 last fault.
+ring3_run_prepare(); runs ring3 prepare.
+ring3_set_trap_stack(top); sets ring3 trap stack.
+ring3_syscall_dispatch(frame); dispatches ring3 syscall.
+ring3_timer_from_user(frame); performs the ring3 timer from user operation.
+ring3_timer_user_tick(frame, slice_ms); advances ring3 timer user.
+ring3_trace_dump(); performs the ring3 trace dump operation.
+ring3_user_budget_reset(); resets ring3 user budget.
+ring3_user_copy_from(destination, source, length); copies ring3 user from.
+ring3_user_copy_to(destination, source, length); copies ring3 user to.
+ring3_user_force_exit(frame); exits ring3 user force.
+ring3_user_heap_sbrk(increment); performs the ring3 user heap sbrk operation.
+ring3_user_map_page(vaddr, frame, elf_prot); maps ring3 user page.
+ring3_user_read(dst, src, len); reads ring3 user.
+ring3_user_request_exit(); requests ring3 user exit.
+ring3_user_set_prot(vaddr, elf_prot); sets ring3 user prot.
+ring3_user_translate(vaddr); performs the ring3 user translate operation.
+ring3_user_unmap_page(vaddr); performs the ring3 user unmap page operation.
+ring3_user_write(dst, src, len); writes ring3 user.
+ring3_user_write_bytes(dst, src, len); writes ring3 user bytes.
+rtl8139_init(); initializes rtl8139.
+rtl8139_mac(out); performs the rtl8139 mac operation.
+rtl8139_ready(); reports whether rtl8139 is ready.
+rtl8139_receive(out, max); receives rtl8139.
+rtl8139_send(frame, length); sends rtl8139.
+sched_add_task(name, entry, priority); adds sched task.
+scheduler_add_table(name, entry, time_ms); adds scheduler table.
+scheduler_add_task(name, entry, time_ms); adds scheduler task.
+scheduler_add_task_priority(name, entry, time_ms, priority); adds scheduler task priority.
+scheduler_check_table(name); checks scheduler table.
+scheduler_current_task(); performs the scheduler current task operation.
+scheduler_init(); initializes scheduler.
+scheduler_interrupt_dispatch(saved_context, timer_interrupt); dispatches scheduler interrupt.
+scheduler_is_running(); checks whether scheduler running.
+scheduler_mark_task_core(name); performs the scheduler mark task core operation.
+scheduler_print_stats(); prints scheduler stats.
+scheduler_reset(); resets scheduler.
+scheduler_run(); runs scheduler.
+scheduler_step(); performs the scheduler step operation.
+scheduler_task_count(); returns the count of scheduler task.
+scheduler_task_kill(id, force); performs the scheduler task kill operation.
+scheduler_task_kill_by_name(name, force); returns the name of scheduler task kill by.
+scheduler_task_kill_pid(pid); performs the scheduler task kill pid operation.
+scheduler_task_set_blocked(id, blocked); sets scheduler task blocked.
+scheduler_task_snapshot(index, output); captures scheduler task.
+scheduler_timer_dispatch(saved_context); dispatches scheduler timer.
+scheduler_total_time(); gets the time for scheduler total.
+scheduler_try_add_kernel_thread_priority(name, entry, time_ms, priority); adds scheduler try kernel thread priority.
+scheduler_try_add_task_priority(name, entry, time_ms, priority); adds scheduler try task priority.
+scheduler_try_add_task_priority_pid(name, entry, time_ms, priority, pid_out); adds scheduler try task priority pid.
+scheduler_try_add_user_task(name, entry, priority); adds scheduler try user task.
+scheduler_try_add_user_task_context(name, entry, context, cleanup, syscall_context, priority, pid_out); adds scheduler try user task context.
+scheduler_wait_event(timeout_ms); waits for scheduler event.
+scheduler_wake_event(pid); wakes scheduler event.
+scheduler_watchdog_find_stalled(timeout_ms, output); finds scheduler watchdog stalled.
+scheduler_watchdog_heartbeat(); performs the scheduler watchdog heartbeat operation.
+scheduler_yield(); performs the scheduler yield operation.
+select(a, b, c, d, e); selects the requested operation.
+serial_log_init(); logs serial init.
+serial_log_putc(c); logs serial putc.
+serial_log_text(text); logs serial text.
+serial_try_getchar(); performs the serial try getchar operation.
+setbuf(f, b); performs the setbuf operation.
+setsockopt(a, b, c, d, e); performs the setsockopt operation.
+settings_account_created_date(); performs the settings account created date operation.
+settings_account_name(); returns the name of settings account.
+settings_boot_neutra_enabled(); reports whether settings boot neutra is enabled.
+settings_easter_egg_enabled(); reports whether settings easter egg is enabled.
+settings_first_run(); runs settings first.
+settings_init(); initializes settings.
+settings_is_active(); checks whether settings active.
+settings_is_authenticated(); checks whether settings authenticated.
+settings_keyboard_layout_is_us(); checks whether settings keyboard layout us.
+settings_language_is_german(); checks whether settings language german.
+settings_login(); performs the settings login operation.
+settings_owner_name(); returns the name of settings owner.
+settings_owner_uuid(); performs the settings owner uuid operation.
+settings_read_datetime(values); reads settings datetime.
+settings_self_checks_enabled(); reports whether settings self checks is enabled.
+settings_self_test(); tests settings self.
+settings_sign_out(); signs settings out.
+settings_sudo_check(password, length); checks settings sudo.
+settings_sudo_generate_confirmation(output, capacity); generates settings sudo confirmation.
+settings_terms_accepted(); performs the settings terms accepted operation.
+settings_userland_read(output); reads settings userland.
+settings_userland_set(field, value); sets settings userland.
+shell_cursor_blink_tick(); advances shell cursor blink.
+shell_execute_command(cmd); executes shell command.
+shell_execute_user_command(command); executes shell user command.
+shell_init(); initializes shell.
+shell_prompt(); performs the shell prompt operation.
+shell_read_line(buffer, size); reads shell line.
+shell_redraw(); performs the shell redraw operation.
+shell_run(); runs shell.
+shell_run_recovery_console(); runs shell recovery console.
+shell_task(); performs the shell task operation.
+shell_window_init(); initializes shell window.
+shell_window_scroll(rows); performs the shell window scroll operation.
+shortname_make(input, default_ext, out, out_size); performs the shortname make operation.
+shutdown(a, b); shuts down the requested operation.
+snprintf(out, max, fmt); performs the snprintf operation.
+socket(a, b, c); performs the socket operation.
+sound(); performs the sound operation.
+sound_beep(frequency, duration_ms); performs the sound beep operation.
+sound_service_init(); initializes sound service.
+sound_service_stop(); stops sound service.
+sound_service_task(); performs the sound service task operation.
+sound_startup(); performs the sound startup operation.
+sound_stop(); stops sound.
+sound_tone(frequency); performs the sound tone operation.
+stat(p, st); performs the stat operation.
+strchr(s, c); performs the strchr operation.
+strcmp(str1, str2); performs the strcmp operation.
+strlen(s); performs the strlen operation.
+strncmp(s1, s2, n); performs the strncmp operation.
+strncpy(dst, src, n); performs the strncpy operation.
+strstr(hay, needle); performs the strstr operation.
+syscall(n); performs the syscall operation.
+system_dll_draw_app_icon(name, x, y, size); draws system dll app icon.
+system_dll_draw_file_icon(name, is_directory, x, y, size); draws system dll file icon.
+system_dll_draw_icon(name, x, y, size); draws system dll icon.
+system_dll_image_load(name, out, width, height); loads system dll image.
+system_watchdog_task(); performs the system watchdog task operation.
+task_manager_end_pid(pid, force); performs the task manager end pid operation.
+task_manager_is_active(); checks whether task manager active.
+task_manager_process_snapshot(index, output); processes task manager snapshot.
+task_manager_run(); runs task manager.
+task_manager_window_snapshot(index, output); captures task manager window.
+tcp_close(); closes tcp.
+tcp_connect(ip, port); connects tcp.
+tcp_is_cancelled(); checks whether tcp cancelled.
+tcp_probe(ip, port); performs the tcp probe operation.
+tcp_read(out, max, idle_limit); reads tcp.
+tcp_recv_all(out, max); receives tcp all.
+tcp_send(data, len); sends tcp.
+tcp_set_cancel_flag(flag); sets tcp cancel flag.
+test_framebuffer(); tests framebuffer.
+time(t); gets the time for the requested operation.
+tls_close(); closes tls.
+tls_last_error(); returns the error of tls last.
+tls_open(ip, port, host); opens tls.
+tls_random(context, output, output_length); performs the tls random operation.
+tls_read(out, max); reads tls.
+tls_set_progress(fn); sets tls progress.
+tls_write(data, len); writes tls.
+usb_controller_count(); returns the count of usb controller.
+usb_controller_initialized_count(); returns the count of usb controller initialized.
+usb_controller_ready_count(); returns the count of usb controller ready.
+usb_controller_snapshot(index, output); captures usb controller.
+usb_controller_type(interface); performs the usb controller type operation.
+usb_device_count(); returns the count of usb device.
+usb_device_snapshot(index, output); captures usb device.
+usb_hid_ready_device_count(); returns the count of usb hid ready device.
+usb_init(); initializes usb.
+usb_keyboard_try_getchar(); performs the usb keyboard try getchar operation.
+usb_poll_input_devices(); polls usb input devices.
+usb_probe_completed(); performs the usb probe completed operation.
+usb_probe_timed_out(); performs the usb probe timed out operation.
+usb_storage_get_info(device_index, sector_count, block_size); gets usb storage info.
+usb_storage_read_sectors(device_index, lba, sectors, buffer); reads usb storage sectors.
+usb_storage_ready_device_count(); returns the count of usb storage ready device.
+vga_backspace(); performs the vga backspace operation.
+vga_begin_update(); begins vga update.
+vga_capture_begin(buffer, capacity); begins vga capture.
+vga_capture_end(); performs the vga capture end operation.
+vga_clear(); clears the screen in VGA text mode.
+vga_draw_shell_text_at(x, y, text, color); draws vga shell text at.
+vga_draw_text_at(x, y, text, color); draws vga text at.
+vga_draw_text_bold_at(x, y, text, color); draws vga text bold at.
+vga_draw_text_fit(x, y, max_width, text, color); draws vga text fit.
+vga_end_update(); updates vga end.
+vga_get_background(); gets vga background.
+vga_get_cell(x, y); gets vga cell.
+vga_get_cursor_position(x, y); gets vga cursor position.
+vga_get_scrollback_cell(lines_back, x); gets vga scrollback cell.
+vga_mouse_update(delta_x, delta_y, buttons); updates vga mouse.
+vga_print_hex(num, color); prints vga hex.
+vga_print_int(num, color); prints vga int.
+vga_putchar(c, color); performs the vga putchar operation.
+vga_scroll(); performs the vga scroll operation.
+vga_scrollback_count(); returns the count of vga scrollback.
+vga_set_background(color); sets vga background.
+vga_set_listener(listener); sets vga listener.
+vga_write(str, color); writes text to the VGA display using the supplied color.
+vsnprintf(out, max, fmt, ap); performs the vsnprintf operation.
+window_covers_point(x, y); performs the window covers point operation.
+window_drag_begin(x, y, w, h, mouse_x, mouse_y); begins window drag.
+window_drag_cancel(); cancels window drag.
+window_drag_is_active(); checks whether window drag active.
+window_drag_paint_outline(); performs the window drag paint outline operation.
+window_drag_update(mouse_x, mouse_y, left_button, bottom_reserved, committed_x, committed_y); updates window drag.
+window_draw_classic_chrome(x, y, w, h, title, active, controls); draws window classic chrome.
+window_get_rounded_chrome(); gets window rounded chrome.
+window_init(win, x, y, w, h, min_w, min_h, max_w, max_h, title_h, close_w); initializes window.
+window_paint_region(x, y, w, h); performs the window paint region operation.
+window_raise(paint); performs the window raise operation.
+window_register(x, y, w, h, paint); performs the window register operation.
+window_set_rounded_chrome(enabled); sets window rounded chrome.
+window_unregister(paint); performs the window unregister operation.
+window_update(win, mouse_x, mouse_y, buttons); updates window.
+write(a, b, c); writes the requested operation.
